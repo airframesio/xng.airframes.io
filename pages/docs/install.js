@@ -35,7 +35,7 @@ export default function Install() {
       <CodeBlock
         lang="bash"
         code={`# download the .deb for your architecture from the releases page, then:
-sudo apt install ./xng-0.34.3-arm64.deb    # armhf: xng-0.34.3-armhf.deb, x86: -amd64.deb
+sudo apt install ./xng-0.35.0-arm64.deb    # armhf: xng-0.35.0-armhf.deb, x86: -amd64.deb
 
 xng --version`}
       />
@@ -43,8 +43,8 @@ xng --version`}
       <h3>Linux / macOS tarball</h3>
       <CodeBlock
         lang="bash"
-        code={`tar xzf xng-v0.34.3-x86_64-unknown-linux-gnu.tar.gz
-sudo cp xng-v0.34.3-x86_64-unknown-linux-gnu/xng /usr/local/bin/
+        code={`tar xzf xng-v0.35.0-x86_64-unknown-linux-gnu.tar.gz
+sudo cp xng-v0.35.0-x86_64-unknown-linux-gnu/xng /usr/local/bin/
 xng --version`}
       />
       <p>
