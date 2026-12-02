@@ -8,6 +8,7 @@ import Ticker from '../components/Ticker';
 import CodeBlock from '../components/CodeBlock';
 import { event } from '../lib/gtag';
 import { useReveal } from '../lib/useFx';
+import { MODE_COUNT, XNG_VERSION, countBy } from '../lib/modes';
 
 const GITHUB = 'https://github.com/airframesio/xng';
 const RELEASES = `${GITHUB}/releases/latest`;
@@ -15,26 +16,28 @@ const SITE_URL = 'https://xng.airframes.io';
 const SOCIAL_IMAGE = `${SITE_URL}/xng-social.png`;
 
 const STATS = [
-  ['23', 'Signal modes from one binary'],
+  [String(MODE_COUNT), 'Decoder modes from one binary'],
   ['1', 'SDR can watch many channels'],
-  ['26', 'Rust crates, shared decode core'],
+  ['30', 'Rust crates, shared decode core'],
   ['MIT', 'Or Apache-2.0 — permissive'],
 ];
 
 const MODES = [
-  { tag: 'ACARS', status: 'live', band: '118–137 MHz · VHF', title: 'VHF ACARS', desc: 'ARINC 618 with the full application layer — ADS-C, CPDLC as readable text, OOOI, MIAM. Many channels per capture.' },
-  { tag: 'VDL2', status: 'live', band: '136.6–137 MHz · D8PSK', title: 'VDL Mode 2', desc: 'ACARS-over-AVLC and full ATN-B1: protected CPDLC, CM logon, X.25/CLNP. Beats dumpvdl2 frame-for-frame.' },
-  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, and mapped aircraft positions with over-the-air system-table persistence.' },
-  { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'JAERO-class P-channel 600/1200 bps and 10.5 kbps OQPSK — ACARS, ADS-C, CPDLC, control SUs over satellite.' },
-  { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'NCS TDM frames and EGC SafetyNET/FleetNET — maritime safety text with geographic-area decode.' },
-  { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live sat positions, IBC/ITL, ACARS over SBD, pager, voice classification. Locates your receiver from ring-alert Doppler. Out-decodes gr-iridium.' },
-  { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'NMEA AIVDM plus field decode for types 1–27, Inland-AIS, SART/MOB/EPIRB distress, weak-signal coherent demod.' },
-  { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, TIS-B/ADS-R. Beast + SBS out to tar1090, Airplanes.Live, or Plane.Watch — native 2.4 MS/s on a plain RTL-SDR.' },
-  { tag: 'UAT', status: 'live', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B weather uplink with Reed-Solomon FEC. Validated live off-air.' },
-  { tag: 'SONDE', status: 'live', band: '~400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41 de-whitening, RS-FEC, and STATUS/PTU/GPS — track weather balloons as they climb.' },
-  { tag: 'NAVTEX', status: 'live', band: '518 / 490 kHz', title: 'NAVTEX', desc: 'CCIR 476 / SITOR-B with 4-of-7 and FEC-B framing — maritime safety broadcasts, validated on real USCG traffic.' },
-  { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic & MeshCore', desc: 'Native LoRa receiver for both mesh networks: text, positions, node info and telemetry on the default channels, signed MeshCore adverts, and a Mesh nodes map layer.' },
-  { tag: '+10', status: 'beta', band: 'paging · rail · beacons', title: 'FLEX, POCSAG, APRS, DSC, SARSAT, EOT, ATCS, ADS-L, VDES…', desc: 'Ten more decode cores wired to --mode, spec-anchored and growing toward off-air validation.' },
+  { tag: 'ACARS', status: 'live', band: '118–137 MHz · VHF', title: 'VHF ACARS', desc: 'ARINC 618 with the deepest application layer around: ADS-C, every CPDLC element as text, D-ATIS and clearances, OOOI, positions, weather, loadsheets, gates, maintenance reports.' },
+  { tag: 'VDL2', status: 'live', band: '136.6–137 MHz · D8PSK', title: 'VDL Mode 2', desc: 'ACARS over AVLC and the full ATN stack: protected CPDLC, CM logons and ADS-C v2. Out-decodes dumpvdl2 frame for frame.' },
+  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. 97% of dumphfdl’s haul.' },
+  { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. C-band bursts too (aero-c).' },
+  { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'SafetyNET and FleetNET maritime safety text, with the broadcast area decoded to coordinates.' },
+  { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. 132% of gr-iridium’s frames on the same recording.' },
+  { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. 91% of AIS-catcher, zero false decodes.' },
+  { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 98–99% of readsb and dump1090-fa, plus frames both miss.' },
+  { tag: 'UAT', status: 'live', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B text weather with Reed-Solomon FEC, merged with 1090 traffic on one map.' },
+  { tag: 'SONDE', status: 'live', band: '400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41, frame for frame with rs41mod. DFM, M10/M20, iMet-4, calibrated weather and band scanning are in review.' },
+  { tag: 'NAVTEX', status: 'live', band: '518 / 490 kHz', title: 'NAVTEX', desc: 'SITOR-B maritime safety broadcasts, character-identical to fldigi on real Coast Guard traffic.' },
+  { tag: 'AIRBAND', status: 'beta', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network.' },
+  { tag: 'NAVAIDS', status: 'beta', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring. On synthetic signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
+  { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic & MeshCore', desc: 'Native LoRa receiver for both mesh networks: text, positions, node info and telemetry on the default channels.' },
+  { tag: '+10', status: 'beta', band: 'paging · rail · distress · packet · time', title: 'FLEX, POCSAG, APRS, DSC, SARSAT, EOT, ATCS, ADS-L, VDES, time', desc: 'Ten more decode cores on --mode. FLEX already reads real pages; the rest are proven on generated signals so far.' },
 ];
 
 const FEATURES = [
@@ -46,8 +49,17 @@ const FEATURES = [
   { n: '06', name: 'Find signals for you', desc: 'Not sure what is receivable? xng scan and xng survey sweep the bands and print a ready-to-paste config. The TUI runs zero-config.', signal: 'scan · survey · tui' },
 ];
 
+const BENCH = [
+  { n: '132%', name: 'Iridium vs gr-iridium', desc: '758 CRC-good frames to 573 on a shared 300 s recording.', signal: 'ahead' },
+  { n: '107%', name: 'VDL2 vs dumpvdl2', desc: '44 frames to 41 off-air, 13 to 12 on a second capture. CI keeps the floor.', signal: 'ahead' },
+  { n: '13 dB', name: 'VOR vs vortrack, voracious', desc: 'Holds a 1° radial on signals 13 dB weaker. Synthetic IQ, no real capture yet.', signal: 'ahead' },
+  { n: '100%', name: 'RS41 vs rs41mod', desc: '119 of 119 frames on a strong signal. But RS41 is the only sonde type today.', signal: 'level' },
+  { n: '98–99%', name: 'ADS-B vs readsb, dump1090-fa', desc: 'A few frames short, with 5–7 frames each of them misses.', signal: 'level' },
+  { n: '91%', name: 'AIS vs AIS-catcher', desc: '48 messages to 53 on weak signals, with zero false decodes.', signal: 'behind' },
+];
+
 const STEPS = [
-  ['Install', 'Grab a prebuilt binary, the .deb, or the Docker image. No Rust toolchain required to run it.', 'sudo apt install ./xng-0.30.0-arm64.deb'],
+  ['Install', 'Grab a prebuilt binary, the .deb, or the Docker image. No Rust toolchain required to run it.', `sudo apt install ./xng-${XNG_VERSION}-arm64.deb`],
   ['See what is out there', 'List your radios, then let the scanner sweep the bands and tell you what is receivable.', 'xng scan --sdr driver=rtlsdr --modes acars,vdl2,ais'],
   ['Watch it live', 'Open the interactive TUI — message list, detail pane, spectrum, and waterfall, zero config.', 'xng tui --sdr driver=rtlsdr --mode acars'],
   ['Feed Airframes', 'Point a decode session at the network with your station ID and you are contributing.', 'xng listen --feed-airframes --station-id XX-KSEA-1'],
@@ -56,6 +68,8 @@ const STEPS = [
 const DOWNLOADS = [
   { platform: 'Linux', kind: '.deb · tarball · x86_64 / arm64', detail: 'apt-installable package pulls SoapySDR + Airspy runtime deps automatically. Runs on Pi-class hardware.', href: RELEASES },
   { platform: 'macOS', kind: 'Apple Silicon tarball', detail: 'Native build for arm64. Intel Macs build from source with one cargo command.', href: RELEASES },
+  { platform: 'Windows', kind: 'x86_64 zip', detail: 'Unzip and run. Add PothosSDR for radios; IQ recordings work without it.', href: RELEASES },
+  { platform: 'Desktop app', kind: 'macOS · Windows · Linux', detail: 'Pick a radio or recording, pick a signal, watch the map, messages and spectrum. Same decoders as the CLI.', href: RELEASES },
   { platform: 'Docker', kind: 'ghcr.io/airframesio/xng', detail: 'Multi-arch amd64 / arm64 / armv7 image, published on every release tag.', href: 'https://github.com/airframesio/xng/pkgs/container/xng' },
 ];
 
@@ -102,15 +116,16 @@ export default function Home() {
           <div className="hero__grid container">
             <div className="hero__copy" data-reveal>
               <p className="hero__chip mono">
-                <span className="dot dot--live" /> Open-source · Airframes · v0.30
+                <span className="dot dot--live" /> Open-source · Airframes · v{XNG_VERSION}
               </p>
               <h1 className="hero__title">
                 One decoder for the <em>whole</em> radio stack.
               </h1>
               <p className="hero__sub">
-                xng is a single native binary that decodes ACARS, VDL2, HFDL, satcom, Iridium,
-                AIS, ADS-B and a dozen more modes — replacing a whole zoo of single-purpose
-                tools with one capture, one message model, and one set of outputs.
+                xng is a single native binary with {MODE_COUNT} decoder modes: ACARS, VDL2, HFDL,
+                satcom, Iridium, AIS, ADS-B, radiosondes, airband voice, navaids, mesh and more.
+                It replaces a whole zoo of single-purpose tools with one capture, one message
+                model and one set of outputs.
               </p>
               <div className="hero__cta">
                 <Link className="btn btn--primary" href="/docs/quickstart" onClick={track('quickstart_click', 'hero')}>
@@ -128,6 +143,9 @@ export default function Home() {
                 <span>IRIDIUM</span>
                 <span>AIS</span>
                 <span>ADS-B</span>
+                <span>SONDE</span>
+                <span>AIRBAND</span>
+                <span>+{MODE_COUNT - 9}</span>
               </div>
             </div>
 
@@ -196,9 +214,10 @@ export default function Home() {
                 Everything it can <em>hear</em>.
               </h2>
               <p className="section__lede">
-                Eight flagship modes are validated off-air and fenced by CI regression gates;
-                a dozen newer cores are spec-anchored and climbing the same ladder. Each is its
-                own crate — and every one feeds the same outputs.
+                {countBy('maturity', 'offair')} of the {MODE_COUNT} modes decode real off-air signals, most of
+                them fenced by CI regression gates; the other {countBy('maturity', 'synthetic')} are proven on
+                generated signals and climbing the same ladder. Each is its own crate, and every one
+                feeds the same outputs.
               </p>
             </header>
             <div className="modes__grid">
@@ -219,6 +238,39 @@ export default function Home() {
             <div style={{ marginTop: '1.6rem' }} data-reveal>
               <Link className="btn btn--ghost" href="/docs/modes" onClick={track('modes_docs', 'modes')}>
                 Full mode reference <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- compare ---------- */}
+        <section className="section" id="compare">
+          <div className="container">
+            <header className="section__head" data-reveal>
+              <p className="section__ch mono">Head to head</p>
+              <h2 className="section__title">
+                Where it <em>wins</em>, and where it doesn’t.
+              </h2>
+              <p className="section__lede">
+                Same recording, both decoders, counted. xng beats dumpvdl2 and gr-iridium, ties
+                rs41mod, and sits a few percent behind readsb and dumphfdl. It is still behind
+                AIS-catcher, JAERO and auto_rx, and more than half its modes have only seen
+                generated signals.
+              </p>
+            </header>
+            <div className="feature-grid">
+              {BENCH.map((b, i) => (
+                <article className="feature" key={b.name} data-reveal style={{ '--d': `${(i % 3) * 70}ms` }}>
+                  <span className="feature__n bench__n mono">{b.n}</span>
+                  <h3>{b.name}</h3>
+                  <p>{b.desc}</p>
+                  <span className="verdict mono" data-v={b.signal}>{b.signal}</span>
+                </article>
+              ))}
+            </div>
+            <div style={{ marginTop: '1.6rem' }} data-reveal>
+              <Link className="btn btn--ghost" href="/docs/compare" onClick={track('compare_docs', 'compare')}>
+                Every mode compared <span className="btn__arrow" aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
@@ -254,7 +306,7 @@ export default function Home() {
               <p className="section__ch mono">Quickstart</p>
               <h2 className="section__title">From zero to decoded in <em>minutes</em>.</h2>
               <p className="section__lede">
-                It looks intimidating — 23 modes, a dozen subcommands. It is not. Plug in an
+                It looks intimidating: {MODE_COUNT} modes, a dozen subcommands. It is not. Plug in an
                 RTL-SDR, let the scanner find traffic, and watch it stream. You can try the
                 whole pipeline on a recorded IQ file with no hardware at all.
               </p>
@@ -340,7 +392,7 @@ export default function Home() {
                 lang="bash"
                 title="three ways to get it"
                 code={`# Debian / Ubuntu / Raspberry Pi
-sudo apt install ./xng-0.30.0-arm64.deb
+sudo apt install ./xng-${XNG_VERSION}-arm64.deb
 
 # Docker (multi-arch)
 docker run --rm ghcr.io/airframesio/xng:latest --version

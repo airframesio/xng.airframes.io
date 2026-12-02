@@ -24,8 +24,10 @@ export default function Install() {
         <a href="https://github.com/airframesio/xng/releases/latest" target="_blank" rel="noopener noreferrer">
           GitHub Releases
         </a>
-        : Linux <code>x86_64</code> and <code>arm64</code> tarballs, a macOS Apple-Silicon tarball,
-        Debian/Ubuntu <code>.deb</code> packages, and a <code>SHA256SUMS</code> file.
+        : Linux <code>x86_64</code>, <code>arm64</code> and <code>armhf</code> tarballs, a macOS Apple-Silicon
+        tarball, a Windows <code>x86_64</code> zip, Debian/Ubuntu/Pi OS <code>.deb</code> packages, the xng
+        desktop app (macOS <code>.dmg</code>, Windows installer, Linux <code>.deb</code>), and a{' '}
+        <code>SHA256SUMS</code> file.
       </p>
 
       <h3>Debian, Ubuntu, Raspberry Pi</h3>
@@ -33,7 +35,7 @@ export default function Install() {
       <CodeBlock
         lang="bash"
         code={`# download the .deb for your architecture from the releases page, then:
-sudo apt install ./xng-0.30.0-arm64.deb
+sudo apt install ./xng-0.34.3-arm64.deb    # armhf: xng-0.34.3-armhf.deb, x86: -amd64.deb
 
 xng --version`}
       />
@@ -41,8 +43,8 @@ xng --version`}
       <h3>Linux / macOS tarball</h3>
       <CodeBlock
         lang="bash"
-        code={`tar xzf xng-v0.30.0-x86_64-unknown-linux-gnu.tar.gz
-sudo cp xng /usr/local/bin/
+        code={`tar xzf xng-v0.34.3-x86_64-unknown-linux-gnu.tar.gz
+sudo cp xng-v0.34.3-x86_64-unknown-linux-gnu/xng /usr/local/bin/
 xng --version`}
       />
       <p>
@@ -58,6 +60,23 @@ sudo apt install libsoapysdr0.8 soapysdr-module-all libairspy0 libairspyhf1
 # macOS
 brew install soapysdr airspy airspyhf`}
       />
+
+      <h3>Windows</h3>
+      <p>
+        Unzip the <code>x86_64-pc-windows-msvc</code> release. To use a radio, install{' '}
+        <a href="https://downloads.myriadrf.org/builds/PothosSDR/" target="_blank" rel="noopener noreferrer">
+          PothosSDR
+        </a>
+        , which provides SoapySDR and its RTL-SDR, Airspy, HackRF and SDRplay modules; an RTL-SDR also needs
+        the WinUSB driver (Zadig). Without PothosSDR, <code>xng.exe</code> still decodes IQ recordings.
+      </p>
+
+      <h3>Desktop app</h3>
+      <p>
+        <code>xng-desktop</code> (macOS, Windows, Linux) wraps the same decoders in a window: pick a radio or
+        an IQ recording, pick a signal, and watch a live map, the message stream, the spectrum and
+        per-channel statistics. Decode results match <code>xng listen</code>.
+      </p>
 
       <h2>Docker</h2>
       <p>A multi-arch image (amd64 / arm64 / armv7) is published for every release tag:</p>
