@@ -32,7 +32,7 @@ const MODES = [
   { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. 91% of AIS-catcher, zero false decodes.' },
   { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 98–99% of readsb and dump1090-fa, plus frames both miss.' },
   { tag: 'UAT', status: 'live', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B text weather with Reed-Solomon FEC, merged with 1090 traffic on one map.' },
-  { tag: 'SONDE', status: 'live', band: '400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41, frame for frame with rs41mod. DFM, M10/M20, iMet, LMS6, calibrated weather and band scanning are in review.' },
+  { tag: 'SONDE', status: 'live', band: '400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41 with calibrated weather, plus DFM, M10/M20, iMet, LMS6, Meisei, MRZ and MTS01, with a band scan that finds every sonde.' },
   { tag: 'NAVTEX', status: 'live', band: '518 / 490 kHz', title: 'NAVTEX', desc: 'SITOR-B maritime safety broadcasts, character-identical to fldigi on real Coast Guard traffic.' },
   { tag: 'AIRBAND', status: 'beta', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network.' },
   { tag: 'NAVAIDS', status: 'beta', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring. On synthetic signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
@@ -53,7 +53,7 @@ const BENCH = [
   { n: '132%', name: 'Iridium vs gr-iridium', desc: '758 CRC-good frames to 573 on a shared 300 s recording.', signal: 'ahead' },
   { n: '107%', name: 'VDL2 vs dumpvdl2', desc: '44 frames to 41 off-air, 13 to 12 on a second capture. CI keeps the floor.', signal: 'ahead' },
   { n: '13 dB', name: 'VOR vs vortrack, voracious', desc: 'Holds a 1° radial on signals 13 dB weaker. Synthetic IQ, no real capture yet.', signal: 'ahead' },
-  { n: '100%', name: 'RS41 vs rs41mod', desc: '119 of 119 frames on a strong signal. But RS41 is the only sonde type today.', signal: 'level' },
+  { n: '100%', name: 'RS41 vs rs41mod', desc: '119 of 119 frames on a strong signal. On weak signals, soft decisions reach 2.7 dB further than auto_rx.', signal: 'level' },
   { n: '98–99%', name: 'ADS-B vs readsb, dump1090-fa', desc: 'A few frames short, with 5–7 frames each of them misses.', signal: 'level' },
   { n: '91%', name: 'AIS vs AIS-catcher', desc: '48 messages to 53 on weak signals, with zero false decodes.', signal: 'behind' },
 ];
