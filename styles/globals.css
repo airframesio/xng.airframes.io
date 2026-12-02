@@ -684,6 +684,21 @@ html[data-theme='light'] .nav__theme .icon-moon {
   box-shadow: var(--shadow-2);
 }
 
+/* The decoder console is a dark terminal in both themes, so it keeps the
+   dark palette instead of the light theme's darker accents. */
+html[data-theme='light'] .console {
+  --amber: #ffa14f;
+  --amber-bright: #ffc372;
+  --ember: #ff6a3d;
+  --green: #59d98c;
+  --cyan: #4fd2e8;
+  --cream: #f0eadf;
+  --cream-dim: #c9c5bc;
+  --muted: #8d93a2;
+  --line: rgba(232, 224, 206, 0.12);
+  --tok-com: #7c8494;
+}
+
 .console__waterfall {
   position: absolute;
   inset: 0;
@@ -2268,19 +2283,4 @@ html[data-theme='light'] .nav__theme .icon-moon {
     white-space: normal;
     overflow-wrap: anywhere;
   }
-}
-
-/* The decoder console is a dark terminal in both themes, so it keeps the
-   dark palette instead of the light theme's darker accents. */
-html[data-theme='light'] .console {
-  --amber: #ffa14f;
-  --amber-bright: #ffc372;
-  --ember: #ff6a3d;
-  --green: #59d98c;
-  --cyan: #4fd2e8;
-  --cream: #f0eadf;
-  --cream-dim: #c9c5bc;
-  --muted: #8d93a2;
-  --line: rgba(232, 224, 206, 0.12);
-  --tok-com: #7c8494;
 }
