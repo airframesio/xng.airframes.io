@@ -53,7 +53,7 @@ const BENCH = [
   { n: '132%', name: 'Iridium vs gr-iridium', desc: '758 CRC-good frames to 573 on a shared 300 s recording.', signal: 'ahead' },
   { n: '107%', name: 'VDL2 vs dumpvdl2', desc: '44 frames to 41 off-air, 13 to 12 on a second capture. CI keeps the floor.', signal: 'ahead' },
   { n: '13 dB', name: 'VOR vs vortrack, voracious', desc: 'Holds a 1° radial on signals 13 dB weaker. Synthetic IQ, no real capture yet.', signal: 'ahead' },
-  { n: '100%', name: 'RS41 vs rs41mod', desc: '119 of 119 frames on a strong signal, and 2.7 dB more reach on weak ones with soft decisions.', signal: 'level' },
+  { n: '100%', name: 'RS41 vs rs41mod', desc: '119 of 119 frames on a strong signal. On weak signals, soft decisions reach 2.7 dB further than auto_rx.', signal: 'level' },
   { n: '98–99%', name: 'ADS-B vs readsb, dump1090-fa', desc: 'A few frames short, with 5–7 frames each of them misses.', signal: 'level' },
   { n: '91%', name: 'AIS vs AIS-catcher', desc: '48 messages to 53 on weak signals, with zero false decodes.', signal: 'behind' },
 ];
