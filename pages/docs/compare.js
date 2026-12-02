@@ -118,7 +118,8 @@ export default function Compare() {
         <li>
           <strong>One message model and one set of outputs.</strong> JSON, MQTT, ZMQ, Prometheus, SBS, Beast,
           NMEA, GSMTAP, the drop-in acarsdec, dumpvdl2, dumphfdl, JAERO, iridium-toolkit and AIS-catcher
-          formats, gRPC/QUIC, and Airframes feeding work the same for every mode.
+          formats and gRPC/QUIC work the same for every mode, and so does Airframes feeding for the modes that
+          have an Airframes ingest (see the <Link href="/docs/modes#airframes-feeding">feed status</Link>).
         </li>
         <li>
           <strong>The deepest ACARS application layer we know of</strong>, shared by every carrier: VHF, VDL2,
