@@ -32,7 +32,7 @@ const MODES = [
   { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. 91% of AIS-catcher, zero false decodes.' },
   { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 98–99% of readsb and dump1090-fa, plus frames both miss.' },
   { tag: 'UAT', status: 'live', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B text weather with Reed-Solomon FEC, merged with 1090 traffic on one map.' },
-  { tag: 'SONDE', status: 'live', band: '400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41, frame for frame with rs41mod. DFM, M10/M20, iMet-4, calibrated weather and band scanning are in review.' },
+  { tag: 'SONDE', status: 'live', band: '400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41, frame for frame with rs41mod. DFM, M10/M20, iMet, LMS6, calibrated weather and band scanning are in review.' },
   { tag: 'NAVTEX', status: 'live', band: '518 / 490 kHz', title: 'NAVTEX', desc: 'SITOR-B maritime safety broadcasts, character-identical to fldigi on real Coast Guard traffic.' },
   { tag: 'AIRBAND', status: 'beta', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network.' },
   { tag: 'NAVAIDS', status: 'beta', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring. On synthetic signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
