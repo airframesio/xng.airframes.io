@@ -31,10 +31,15 @@
   --code-bg: #0b1018;
   --code-line: rgba(232, 224, 206, 0.08);
   --code-text: #d7dbe6;
+  --code-muted: #8d93a2;
+  --code-bar: rgba(255, 255, 255, 0.02);
+  --code-hover: rgba(255, 255, 255, 0.03);
+  --code-inline: #ffc372;
+  --tok-cmd: #ffa14f;
   --tok-key: #ffa14f;
   --tok-str: #59d98c;
   --tok-num: #4fd2e8;
-  --tok-com: #6a7280;
+  --tok-com: #7c8494;
   --tok-punc: #9aa3b2;
   --tok-flag: #ffc372;
   --shadow-1: 0 18px 48px rgba(0, 0, 0, 0.28);
@@ -69,9 +74,21 @@ html[data-theme='light'] {
   --chip-bg: rgba(255, 255, 255, 0.7);
   --footer-bg: #e7edf2;
   --wash: rgba(207, 99, 19, 0.07);
-  --code-bg: #0e1420;
-  --code-line: rgba(255, 255, 255, 0.08);
-  --code-text: #d7dbe6;
+  /* Code sits on light surfaces in the light theme, not dark slabs. */
+  --code-bg: #f3f5f8;
+  --code-line: rgba(22, 29, 43, 0.12);
+  --code-text: #1f2633;
+  --code-muted: #5f6676;
+  --code-bar: rgba(22, 29, 43, 0.03);
+  --code-hover: rgba(22, 29, 43, 0.05);
+  --code-inline: #ad4f08;
+  --tok-cmd: #a8500a;
+  --tok-key: #a8500a;
+  --tok-str: #17794a;
+  --tok-num: #0e6e88;
+  --tok-com: #5d6676;
+  --tok-punc: #4b5565;
+  --tok-flag: #9a4a07;
   --shadow-1: 0 18px 44px rgba(29, 37, 50, 0.11);
   --shadow-2: 0 24px 60px rgba(29, 37, 50, 0.14);
   --hero-bg: linear-gradient(180deg, #f8fafc 0%, #eef4f2 100%);
@@ -667,6 +684,21 @@ html[data-theme='light'] .nav__theme .icon-moon {
   box-shadow: var(--shadow-2);
 }
 
+/* The decoder console is a dark terminal in both themes, so it keeps the
+   dark palette instead of the light theme's darker accents. */
+html[data-theme='light'] .console {
+  --amber: #ffa14f;
+  --amber-bright: #ffc372;
+  --ember: #ff6a3d;
+  --green: #59d98c;
+  --cyan: #4fd2e8;
+  --cream: #f0eadf;
+  --cream-dim: #c9c5bc;
+  --muted: #8d93a2;
+  --line: rgba(232, 224, 206, 0.12);
+  --tok-com: #7c8494;
+}
+
 .console__waterfall {
   position: absolute;
   inset: 0;
@@ -1107,7 +1139,7 @@ html[data-theme='light'] .nav__theme .icon-moon {
 .workflow__steps code {
   font-family: var(--font-mono), monospace;
   font-size: 0.84em;
-  color: var(--amber-bright);
+  color: var(--code-inline);
   background: var(--code-bg);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
@@ -1791,7 +1823,7 @@ html[data-theme='light'] .nav__theme .icon-moon {
 .prose :not(pre) > code {
   font-family: var(--font-mono), monospace;
   font-size: 0.86em;
-  color: var(--amber-bright);
+  color: var(--code-inline);
   background: var(--code-bg);
   padding: 0.12rem 0.4rem;
   border-radius: 4px;
@@ -1835,6 +1867,17 @@ html[data-theme='light'] .nav__theme .icon-moon {
   font-family: var(--font-mono), monospace;
   font-size: 0.9rem;
   color: var(--amber-bright);
+}
+
+.prose .deflist__row > code {
+  justify-self: start;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  white-space: normal;
+  color: var(--code-inline);
+  font-weight: 600;
 }
 
 .deflist__row p,
@@ -1953,11 +1996,11 @@ html[data-theme='light'] .nav__theme .icon-moon {
   gap: 0.6rem;
   padding: 0.5rem 0.85rem;
   border-bottom: 1px solid var(--code-line);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--code-bar);
 }
 
 .code__lang {
-  color: var(--muted);
+  color: var(--code-muted);
   font-family: var(--font-mono), monospace;
   font-size: 0.7rem;
   text-transform: uppercase;
@@ -1988,7 +2031,7 @@ html[data-theme='light'] .nav__theme .icon-moon {
 .code__copy:hover {
   color: var(--cream);
   border-color: var(--line-strong);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--code-hover);
 }
 
 .code__copy.is-copied {
@@ -2017,14 +2060,14 @@ html[data-theme='light'] .nav__theme .icon-moon {
 
 /* lightweight token classes used by CodeBlock */
 .tok-prompt { color: var(--tok-com); user-select: none; }
-.tok-cmd { color: var(--amber); font-weight: 600; }
+.tok-cmd { color: var(--tok-cmd); font-weight: 600; }
 .tok-flag { color: var(--tok-flag); }
 .tok-str { color: var(--tok-str); }
 .tok-num { color: var(--tok-num); }
 .tok-key { color: var(--tok-key); }
 .tok-com { color: var(--tok-com); font-style: italic; }
 .tok-punc { color: var(--tok-punc); }
-.tok-out { color: var(--muted); }
+.tok-out { color: var(--code-muted); }
 
 /* =========================================================================
    responsive
