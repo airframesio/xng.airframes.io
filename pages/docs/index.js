@@ -3,6 +3,7 @@ import DocsLayout from '../../components/DocsLayout';
 import CodeBlock from '../../components/CodeBlock';
 import Callout from '../../components/Callout';
 import { useReveal } from '../../lib/useFx';
+import { MODE_COUNT, XNG_VERSION, countBy } from '../../lib/modes';
 
 export default function DocsIntro() {
   useReveal();
@@ -23,7 +24,8 @@ export default function DocsIntro() {
         xng collapses that whole zoo into <strong>one application</strong>. A single capture can
         feed many channels at once; every mode produces the same normalized message; and every
         output — console, JSON, Airframes, Prometheus, live maps — works identically across all of
-        them (mesh traffic, VOR and ILS are the exceptions: they are not fed to Airframes). It is dual-licensed MIT or Apache-2.0, where most of the tools it replaces are GPL.
+        them. Not every mode feeds Airframes yet; the <Link href="/docs/modes">modes page</Link> says which do.
+        It is dual-licensed MIT or Apache-2.0, where most of the tools it replaces are GPL.
       </p>
 
       <Callout type="tip">
@@ -84,12 +86,14 @@ export default function DocsIntro() {
 
       <h2>Project status</h2>
       <p>
-        xng is at <strong>v0.30.0</strong> — pre-1.0 but actively developed and already feeding
-        production Airframes from live stations. The VHF ACARS chain is validated end-to-end;
-        VDL2, HFDL, AIS, Mode S/ADS-B, STD-C, Aero, Iridium and several others are validated
-        against real off-air recordings and fenced by CI regression gates. A handful of newer
-        cores are spec-anchored with synthetic demod and climbing the same ladder — the
-        <Link href="/docs/modes"> modes page</Link> is honest about exactly where each one stands.
+        xng is at <strong>v{XNG_VERSION}</strong> with {MODE_COUNT} decoder modes: pre-1.0 but actively
+        developed and already feeding production Airframes from live stations. {countBy('maturity', 'offair')}{' '}
+        modes (ACARS, VDL2, HFDL, Aero, STD-C, Iridium, AIS, Mode S/ADS-B, UAT, radiosondes, NAVTEX and FLEX)
+        decode real off-air signals, most of them fenced by CI regression gates. The other{' '}
+        {countBy('maturity', 'synthetic')} are spec-anchored with demods proven only on generated signals so
+        far. The <Link href="/docs/modes">modes page</Link> says exactly where each one stands, and{' '}
+        <Link href="/docs/compare">How xng compares</Link> puts each against the tools you already know,
+        wins and shortfalls both.
       </p>
     </DocsLayout>
   );
