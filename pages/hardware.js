@@ -55,7 +55,7 @@ const SHARING = [
 
 const CELL = {
   live: { mark: '●', text: 'Decoded live' },
-  yes: { mark: '○', text: 'In range' },
+  yes: { mark: '●', text: 'In range' },
   part: { mark: '◐', text: 'Partly in range' },
   no: { mark: '–', text: 'Out of range' },
 };
@@ -275,9 +275,9 @@ export default function Hardware() {
                 Start from what you want to <em>hear</em>.
               </h2>
               <p className="section__lede">
-                The grid shows which radios can tune each band. That is frequency reach only: a
-                hollow mark means the radio gets there, not that anyone has recorded xng decoding
-                on it. The last column is the practical advice, including where sample rate
+                The grid shows which radios can tune each band. That is frequency reach only: an
+                amber dot means the radio gets there, and a green one means the repository records
+                xng decoding there on that radio. The last column is the practical advice, including where sample rate
                 decides the matter.
               </p>
             </header>
