@@ -11,6 +11,7 @@ const LINKS = [
   { href: '#modes', label: 'Modes', section: 'modes' },
   { href: '#features', label: 'Features', section: 'features' },
   { href: '#workflow', label: 'Quickstart', section: 'workflow' },
+  { href: '/hardware', label: 'Hardware' },
   { href: '/docs', label: 'Docs' },
 ];
 
@@ -102,7 +103,8 @@ export default function SiteNav() {
   };
   const isActive = (item) =>
     (item.section && item.href === `#${active}` && onHome) ||
-    (item.href === '/docs' && router.pathname.startsWith('/docs'));
+    (item.href === '/docs' && router.pathname.startsWith('/docs')) ||
+    (item.href === '/hardware' && router.pathname === '/hardware');
 
   const nav = (label) => {
     setOpen(false);

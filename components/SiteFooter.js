@@ -27,6 +27,7 @@ export default function SiteFooter() {
           <Link href="/docs/install" onClick={track('install')}>Install</Link>
           <Link href="/docs/quickstart" onClick={track('quickstart')}>Quickstart</Link>
           <Link href="/docs/modes" onClick={track('modes')}>Modes</Link>
+          <Link href="/hardware" onClick={track('hardware')}>Hardware</Link>
           <Link href="/docs/cli" onClick={track('cli')}>CLI reference</Link>
           <Link href="/docs/recipes" onClick={track('recipes')}>Recipes</Link>
         </nav>

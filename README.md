@@ -21,6 +21,7 @@ hero, a friendly quickstart, and a deep multi-page docs area.
 ```
 pages/
   index.js              landing page (hero, modes, features, quickstart, install)
+  hardware.js           SDR compatibility (radios, tuning chart, pick-by-signal grid)
   docs/                 multi-page docs (sidebar + search + per-page TOC)
     index.js            introduction
     install.js  quickstart.js  configuration.js
@@ -31,6 +32,7 @@ components/
   Ticker · CodeBlock · Callout · XngMark
 lib/
   fonts.js · gtag.js · useFx.js · docs.js   (docs IA + search index)
+  hardware.js                               (radios, bands and support tiers for /hardware)
 ```
 
 All site content is sourced from the xng repository (README, docs/, crates, CLI).
