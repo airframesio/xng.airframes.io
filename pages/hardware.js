@@ -54,13 +54,12 @@ const SHARING = [
 ];
 
 const CELL = {
-  live: { mark: '●', text: 'Decoded live' },
-  yes: { mark: '●', text: 'In range' },
+  yes: { mark: '●', text: 'Tunes this band' },
   part: { mark: '◐', text: 'Partly in range' },
   no: { mark: '–', text: 'Out of range' },
 };
 
-const cellState = (radio, band) => (band.live.includes(radio.id) ? 'live' : coverage(radio, band));
+const cellState = (radio, band) => coverage(radio, band);
 
 // Only explain the marks the grid actually uses.
 const USED_CELLS = new Set(BANDS.flatMap((b) => CHART_RADIOS.map((r) => cellState(r, b))));
@@ -275,9 +274,8 @@ export default function Hardware() {
                 Start from what you want to <em>hear</em>.
               </h2>
               <p className="section__lede">
-                The grid shows which radios can tune each band. That is frequency reach only: an
-                amber dot means the radio gets there, and a green one means the repository records
-                xng decoding there on that radio. The last column is the practical advice, including where sample rate
+                The grid shows which radios can tune each band. A green dot means the
+                radio reaches that band. How far each radio has been tested is on its card above. The last column is the practical advice, including where sample rate
                 decides the matter.
               </p>
             </header>

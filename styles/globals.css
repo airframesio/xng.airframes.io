@@ -2927,7 +2927,7 @@ html[data-theme='light'] .vs-card__cols > div:last-child h4 {
 }
 
 [data-c='live'] { color: var(--green); }
-[data-c='yes'] { color: var(--amber); }
+[data-c='yes'] { color: var(--green); }
 [data-c='part'] { color: var(--amber); }
 [data-c='no'] { color: var(--muted); }
 
@@ -2955,8 +2955,8 @@ html[data-theme='light'] .vs-card__cols > div:last-child h4 {
   font-size: 0.9rem;
 }
 
-.hw-key [data-c='live'] i { color: var(--green); }
-.hw-key [data-c='yes'] i,
+.hw-key [data-c='live'] i,
+.hw-key [data-c='yes'] i { color: var(--green); }
 .hw-key [data-c='part'] i { color: var(--amber); }
 .hw-key [data-c='no'] i { color: var(--muted); }
 
