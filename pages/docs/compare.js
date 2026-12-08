@@ -144,7 +144,10 @@ export default function Compare() {
       <h3>Where xng falls short</h3>
       <ul>
         <li>
-          <strong>More than half the modes have only seen generated signals.</strong>{' '}
+          <strong>
+            {countBy('maturity', 'synthetic') * 2 > MODE_COUNT ? 'More than half' : 'Nearly half'} the modes have
+            only seen generated signals.
+          </strong>{' '}
           {countBy('maturity', 'synthetic')} of {MODE_COUNT} demodulators are checked on synthetic IQ only. Their
           decode cores match specs and reference vectors, but nobody has yet shown them working on a real
           recording.
