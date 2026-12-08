@@ -34,6 +34,11 @@ export default function InputsOutputs() {
         </p>
       </Callout>
 
+      <p>
+        The <Link href="/hardware">hardware page</Link> shows what each radio tunes, how far it
+        has been tested, and which one to pick for each signal.
+      </p>
+
       <h3>Hardware &amp; antennas by band</h3>
       <div className="deflist">
         <div className="deflist__row"><code>VHF — ACARS, VDL2, AIS</code><p>Any RTL-SDR and a vertical antenna. The easy place to start.</p></div>
