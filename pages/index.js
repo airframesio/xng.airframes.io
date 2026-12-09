@@ -18,26 +18,29 @@ const SOCIAL_IMAGE = `${SITE_URL}/xng-social.png`;
 const STATS = [
   [String(MODE_COUNT), 'Decoder modes from one binary'],
   ['1', 'SDR can watch many channels'],
-  ['30', 'Rust crates, shared decode core'],
+  [String(countBy('verdict', 'ahead')), 'Modes measured ahead of the best open tool'],
   ['MIT', 'Or Apache-2.0 — permissive'],
 ];
 
 const MODES = [
-  { tag: 'ACARS', status: 'live', band: '118–137 MHz · VHF', title: 'VHF ACARS', desc: 'ARINC 618 with the deepest application layer around: ADS-C, every CPDLC element as text, D-ATIS and clearances, OOOI, positions, weather, loadsheets, gates, maintenance reports.' },
+  { tag: 'ACARS', status: 'live', band: '118–137 MHz · VHF', title: 'VHF ACARS', desc: 'ARINC 618 with the deepest application layer around: ADS-C, every CPDLC element as text, D-ATIS and clearances, OOOI, positions, weather, loadsheets, gates, maintenance reports. Matches acarsdec on a clean capture and doubles it in noise.' },
   { tag: 'VDL2', status: 'live', band: '136.6–137 MHz · D8PSK', title: 'VDL Mode 2', desc: 'ACARS over AVLC and the full ATN stack: protected CPDLC, CM logons and ADS-C v2. Out-decodes dumpvdl2 frame for frame.' },
-  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. 97% of dumphfdl’s haul.' },
-  { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. C-band bursts too (aero-c).' },
+  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. More frames than dumphfdl at half its CPU.' },
+  { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. Ahead of JAERO on its own recordings. C-band bursts too (aero-c).' },
   { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'SafetyNET and FleetNET maritime safety text, with the broadcast area decoded to coordinates.' },
   { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. 132% of gr-iridium’s frames on the same recording.' },
-  { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. 91% of AIS-catcher, zero false decodes.' },
-  { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 98–99% of readsb and dump1090-fa, plus frames both miss.' },
+  { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. Every message AIS-catcher finds on the benchmark, with no false decodes.' },
+  { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 185 frames to readsb’s 171 on the dump1090 test capture.' },
   { tag: 'UAT', status: 'live', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B text weather with Reed-Solomon FEC, merged with 1090 traffic on one map.' },
-  { tag: 'SONDE', status: 'live', band: '400–406 MHz', title: 'Radiosondes', desc: 'Vaisala RS41 with calibrated weather, plus DFM, M10/M20, iMet, LMS6, Meisei, MRZ and MTS01, with a band scan that finds every sonde.' },
-  { tag: 'NAVTEX', status: 'live', band: '518 / 490 kHz', title: 'NAVTEX', desc: 'SITOR-B maritime safety broadcasts, character-identical to fldigi on real Coast Guard traffic.' },
-  { tag: 'AIRBAND', status: 'beta', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network.' },
-  { tag: 'NAVAIDS', status: 'beta', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring. On synthetic signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
-  { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic & MeshCore', desc: 'Native LoRa receiver for both mesh networks: text, positions, node info and telemetry on the default channels.' },
-  { tag: '+10', status: 'beta', band: 'paging · rail · distress · packet · time', title: 'FLEX, POCSAG, APRS, DSC, SARSAT, EOT, ATCS, ADS-L, VDES, time', desc: 'Ten more decode cores on --mode. FLEX already reads real pages; the rest are proven on generated signals so far.' },
+  { tag: 'DRONES', status: 'live', band: '2.4 / 5.8 GHz · Wi-Fi · Bluetooth', title: 'Drone Remote ID and DJI DroneID', desc: 'Open Drone ID over Wi-Fi beacons, Wi-Fi NAN and Bluetooth 4 and 5, plus DJI’s own DroneID: drone and pilot on the map. From an SDR, a Wi-Fi adapter or a Bluetooth sniffer.' },
+  { tag: 'FPV', status: 'live', band: '5.8 GHz · 1.2 GHz · PAL / NTSC', title: 'FPV video and drone links', desc: 'Finds analog FPV transmitters and shows their picture live in the browser. Names encrypted control and video links by family, and drones by make and model from their RF alone.' },
+  { tag: 'SONDE', status: 'live', band: '400–406 MHz · 1680 MHz', title: 'Radiosondes', desc: 'Every type auto_rx decodes, RS41 and RS92 to MTS01, with a band scan that finds every sonde. Holds weaker signals than auto_rx on all nine types measured.' },
+  { tag: 'AIRBAND', status: 'live', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network. Found 23 of 23 calls where RTLSDR-Airband found 11.' },
+  { tag: 'NAVAIDS', status: 'live', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring, checked on real stations. On generated signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
+  { tag: 'DISTRESS', status: 'live', band: '406 MHz · VHF ch. 70 · 518 kHz', title: 'SARSAT, DSC and NAVTEX', desc: 'First- and second-generation 406 MHz beacons, DSC distress calls on channel 70 and MF/HF, and NAVTEX safety broadcasts, all on real recordings.' },
+  { tag: 'APRS', status: 'live', band: '144.39 / 144.80 / 145.825 MHz', title: 'APRS / AX.25', desc: 'Every regional channel and the ISS at once. More packets than Dire Wolf at its best settings on the WA8LMF test CD.' },
+  { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic, MeshCore and FANET', desc: 'A native LoRa receiver for both mesh networks and for FANET paraglider and UAV trackers: text, positions, node info, weather and telemetry.' },
+  { tag: '+9', status: 'beta', band: 'paging · rail · Bluetooth · light aircraft · time', title: 'POCSAG, FLEX, EOT, ATCS, Bluetooth, ADS-L, VDES, time', desc: 'More decoders on --mode. Paging, rail telemetry and time stations read real recordings; Bluetooth Classic, Bluetooth 5, ADS-L and VDES are proven on generated signals so far.' },
 ];
 
 const FEATURES = [
@@ -45,17 +48,23 @@ const FEATURES = [
   { n: '02', name: 'One message model', desc: 'Every mode emits the same normalized message, so every output — console, JSON, Airframes, Prometheus, maps — works identically for all of them.', signal: 'xng-types' },
   { n: '03', name: 'Shared application layer', desc: 'ADS-C positions and CPDLC render as readable text whether the ACARS arrived over VHF, VDL2, HFDL, Aero, or Iridium SBD.', signal: 'ARINC 622 · CPDLC' },
   { n: '04', name: 'Feeds Airframes natively', desc: 'Per-decoder feeding with auto-suffixed station IDs, plus acarsdec/dumpvdl2-compatible output so your existing pipeline just works.', signal: '--feed-airframes' },
-  { n: '05', name: 'Live maps, built in', desc: 'Run --http for a dark dashboard of aircraft and vessels merged across modes — and a drop-in tar1090 / AIS-catcher data API.', signal: '--http :8080' },
+  { n: '05', name: 'Live maps, built in', desc: 'Run --http for a dark dashboard of aircraft, vessels and drones merged across modes, live analog drone video, and a drop-in tar1090 / AIS-catcher data API.', signal: '--http :8080' },
   { n: '06', name: 'Find signals for you', desc: 'Not sure what is receivable? xng scan and xng survey sweep the bands and print a ready-to-paste config. The TUI runs zero-config.', signal: 'scan · survey · tui' },
 ];
 
 const BENCH = [
   { n: '132%', name: 'Iridium vs gr-iridium', desc: '758 CRC-good frames to 573 on a shared 300 s recording.', signal: 'ahead' },
+  { n: '185 : 171', name: 'ADS-B vs readsb', desc: 'Unique frames on the dump1090 test capture, at readsb’s CPU on quiet RF. Dense traffic still costs more.', signal: 'ahead' },
+  { n: '38 : 37', name: 'HFDL vs dumphfdl', desc: '198 to 184 once noise is added, at about half the CPU. 19 to 18 on a second capture.', signal: 'ahead' },
+  { n: '36 : 30', name: 'Inmarsat Aero vs JAERO', desc: 'Messages on JAERO’s own 600 bps recording; 372 to 366 at 10.5 kbps, and ahead at every noise level.', signal: 'ahead' },
+  { n: '13 : 7', name: 'ACARS vs acarsdec', desc: 'Frames with the carrier 2 dB over the noise. Level at 18 each on the clean capture.', signal: 'ahead' },
   { n: '107%', name: 'VDL2 vs dumpvdl2', desc: '44 frames to 41 off-air, 13 to 12 on a second capture. CI keeps the floor.', signal: 'ahead' },
-  { n: '13 dB', name: 'VOR vs vortrack, voracious', desc: 'Holds a 1° radial on signals 13 dB weaker. Synthetic IQ, no real capture yet.', signal: 'ahead' },
-  { n: '100%', name: 'RS41 vs rs41mod', desc: '119 of 119 frames on a strong signal. On weak signals, soft decisions reach 2.7 dB further than auto_rx.', signal: 'level' },
-  { n: '98–99%', name: 'ADS-B vs readsb, dump1090-fa', desc: 'A few frames short, with 5–7 frames each of them misses.', signal: 'level' },
-  { n: '91%', name: 'AIS vs AIS-catcher', desc: '48 messages to 53 on weak signals, with zero false decodes.', signal: 'behind' },
+  { n: '1038 : 1035', name: 'APRS vs Dire Wolf', desc: 'WA8LMF test CD track 1, against Dire Wolf at its best settings (1005 by default).', signal: 'ahead' },
+  { n: '23 : 11', name: 'Airband vs RTLSDR-Airband', desc: 'Calls found on a real 45-second London recording with seven busy channels.', signal: 'ahead' },
+  { n: '14 : 8', name: 'DJI DroneID vs DroneSecurity', desc: 'Bursts decoded from the two public off-air recordings.', signal: 'ahead' },
+  { n: '2.7 dB', name: 'RS41 vs auto_rx', desc: 'Weaker signals decoded on the same noisy files, and ahead on eight more sonde types.', signal: 'ahead' },
+  { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Level with its best model, 87 to 80 against its default. AIS-catcher uses less CPU.', signal: 'level' },
+  { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, but the messages inside are not interpreted yet.', signal: 'behind' },
 ];
 
 const STEPS = [
@@ -123,7 +132,7 @@ export default function Home() {
               </h1>
               <p className="hero__sub">
                 xng is a single native binary with {MODE_COUNT} decoder modes: ACARS, VDL2, HFDL,
-                satcom, Iridium, AIS, ADS-B, radiosondes, airband voice, navaids, mesh and more.
+                satcom, Iridium, AIS, ADS-B, drones, radiosondes, airband voice, navaids, mesh and more.
                 It replaces a whole zoo of single-purpose tools with one capture, one message
                 model and one set of outputs.
               </p>
@@ -145,7 +154,8 @@ export default function Home() {
                 <span>ADS-B</span>
                 <span>SONDE</span>
                 <span>AIRBAND</span>
-                <span>+{MODE_COUNT - 9}</span>
+                <span>DRONES</span>
+                <span>+{MODE_COUNT - 10}</span>
               </div>
             </div>
 
@@ -177,7 +187,7 @@ export default function Home() {
               </h2>
               <p className="section__lede">
                 The radio-monitoring world is a patchwork of brilliant single-purpose tools —
-                acarsdec, dumpvdl2, dumphfdl, JAERO, gr-iridium, AIS-catcher, dump1090 — each
+                acarsdec, dumpvdl2, dumphfdl, JAERO, gr-iridium, AIS-catcher, dump1090, a drone receiver or three — each
                 its own process, its own dongle, its own output format. xng collapses all of
                 it into one tested, permissively-licensed application.
               </p>
@@ -252,9 +262,11 @@ export default function Home() {
                 Where it <em>wins</em>, and where it doesn’t.
               </h2>
               <p className="section__lede">
-                Same recording, both decoders, counted. xng beats dumpvdl2 and gr-iridium, ties
-                rs41mod, and sits a few percent behind readsb and dumphfdl. It is still behind
-                AIS-catcher, JAERO and auto_rx, and more than half its modes have only seen
+                Same recording, both decoders, counted. xng {XNG_VERSION} is ahead of acarsdec,
+                dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, auto_rx, Dire Wolf and
+                RTLSDR-Airband, and level with AIS-catcher. {countBy('verdict', 'unproven')} of
+                its {MODE_COUNT} modes, most of the new drone and Bluetooth ones among them, have
+                no head-to-head yet, and {countBy('maturity', 'synthetic')} have only seen
                 generated signals.
               </p>
             </header>

@@ -66,14 +66,16 @@ export default function Modes() {
           <strong>ATC network</strong>: airband voice, through <Link href="/docs/atc-feeding">xng atc</Link>.
         </li>
         <li>
-          <strong>Not yet</strong>: decoded locally, no Airframes ingest so far.
+          <strong>Not yet</strong>: decoded locally, no Airframes ingest so far. That includes drone Remote
+          ID and DJI DroneID.
         </li>
         <li>
           <strong>Never</strong>: ADS-B and UAT. Airframes doesn’t ingest them; send Beast or SBS to the ADS-B
           networks instead.
         </li>
         <li>
-          <strong>Local only</strong>: time signals, VOR and ILS are measurements for your own station.
+          <strong>Local only</strong>: time signals, VOR and ILS, the drone link, fingerprint and FPV video
+          detections and the Bluetooth modes are measurements for your own station.
         </li>
       </ul>
 

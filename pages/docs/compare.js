@@ -26,13 +26,14 @@ export default function Compare() {
     <DocsLayout
       slug="compare"
       title="How xng compares"
-      lede={`All ${MODE_COUNT} modes against the open tools people already run, with the numbers where we have them. Where xng is ahead we say so; where it is behind or simply unproven, we say that too.`}
+      lede={`All ${MODE_COUNT} modes against the open tools people already run, with the numbers where we have them. As of v${XNG_VERSION} xng is measured ahead of acarsdec, dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, auto_rx, Dire Wolf and RTLSDR-Airband on shared recordings. Where it is behind or simply unproven, we say that too.`}
     >
       <p>
         Every number on this page comes from the xng repository at v{XNG_VERSION}: the benchmark notes
         (<code>docs/notes/BENCHMARKS.md</code>), the per-mode notes in <code>docs/notes/</code> and the
         floors in <code>bench/baselines.json</code>, which CI enforces on every pull request. A head-to-head
-        means both decoders ran on the same recording. Where we only have synthetic IQ, the verdict is
+        means both decoders ran on the same recording; where the other tool’s number is its published one
+        and not a rerun, the card says so. Where we only have synthetic IQ, the verdict is
         <strong> Unproven</strong> or the comparison says so, because a decoder that works on generated
         signals can still fail on a real one.
       </p>
@@ -107,8 +108,9 @@ export default function Compare() {
       <ul>
         <li>
           <strong>One program, {MODE_COUNT} modes.</strong> The alternative is acarsdec, dumpvdl2, dumphfdl,
-          JAERO, gr-iridium, AIS-catcher, readsb, dump978, auto_rx, multimon-ng, Dire Wolf and RTLSDR-Airband,
-          each with its own CLI, output format and update cycle.
+          JAERO, gr-iridium, AIS-catcher, readsb, dump978, auto_rx, multimon-ng, Dire Wolf, RTLSDR-Airband and,
+          for drones, a Remote ID receiver, a DJI DroneID script and an FPV scanner, each with its own CLI,
+          output format and update cycle.
         </li>
         <li>
           <strong>One radio, many channels, several modes.</strong> A polyphase channelizer pulls any number of
@@ -129,7 +131,8 @@ export default function Compare() {
         <li>
           <strong>Tools the others don’t have:</strong> a scanner that writes the command line for you, a site
           survey with gain tuning, a terminal UI with spectrum and waterfall, a web dashboard with one map for
-          aircraft, vessels, beacons and mesh nodes, and a desktop app for macOS, Windows and Linux.
+          aircraft, vessels, drones and their operators, beacons and mesh nodes, live analog drone video in
+          the browser, and a desktop app for macOS, Windows and Linux.
         </li>
         <li>
           <strong>Benchmarks that can’t quietly slip.</strong> Every count-gated benchmark is a CI floor, and
@@ -145,17 +148,22 @@ export default function Compare() {
       <ul>
         <li>
           <strong>
-            {countBy('maturity', 'synthetic') * 2 > MODE_COUNT ? 'More than half' : 'Nearly half'} the modes have
-            only seen generated signals.
+            {countBy('maturity', 'synthetic')} of {MODE_COUNT} modes have only seen generated signals.
           </strong>{' '}
-          {countBy('maturity', 'synthetic')} of {MODE_COUNT} demodulators are checked on synthetic IQ only. Their
-          decode cores match specs and reference vectors, but nobody has yet shown them working on a real
-          recording.
+          Their decode cores match specs and reference vectors, but nobody has yet shown them working on a
+          real recording. Several of the off-air modes rest on one or two short recordings, and the cards
+          below say which.
         </li>
         <li>
-          <strong>Breadth is not depth.</strong> For a station that does one thing, the specialist tool is often
-          still better: readsb for 1090, AIS-catcher for AIS, auto_rx for radiosondes, Dire Wolf for APRS,
-          JAERO for Inmarsat voice.
+          <strong>{unproven} modes have no honest head-to-head yet.</strong> That includes most of the drone
+          and Bluetooth modes, which are new in v{XNG_VERSION}: the tools they would be compared with either
+          need their own hardware or could not be run on a recording.
+        </li>
+        <li>
+          <strong>Breadth is not depth.</strong> xng now out-decodes most of the specialist tools on the
+          benchmark recordings, but for a station that does one thing the specialist is often still the
+          safer choice: readsb with tar1090 and MLAT for 1090, AIS-catcher for the lightest AIS receiver,
+          auto_rx for chasing radiosondes, Dire Wolf as a full APRS TNC, JAERO for Inmarsat voice.
         </li>
         <li>
           <strong>Young.</strong> xng is pre-1.0. The tools above have years of field use on thousands of
@@ -166,10 +174,13 @@ export default function Compare() {
           MLAT solver of its own.
         </li>
         <li>
-          <strong>Not every mode feeds Airframes yet.</strong> Thirteen modes decode locally but have no
-          Airframes ingest: SARSAT, DSC, NAVTEX, VDES, ADS-L, ATCS, EOT, APRS, DME, POCSAG, FLEX, Meshtastic and
-          MeshCore. ADS-B and UAT are never fed to Airframes by design (send them to ADS-B networks), and time,
-          VOR and ILS are local measurements.
+          <strong>Not every mode feeds Airframes yet.</strong> {countBy('feed', 'pending')} modes decode
+          locally but have no Airframes ingest:{' '}
+          {MODES.filter((m) => m.feed === 'pending')
+            .map((m) => m.flag)
+            .join(', ')}
+          . ADS-B and UAT are never fed to Airframes by design (send them to ADS-B networks), and the
+          detection, Bluetooth, time, VOR and ILS modes are local measurements.
         </li>
       </ul>
 
