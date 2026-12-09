@@ -63,7 +63,7 @@ const BENCH = [
   { n: '23 : 11', name: 'Airband vs RTLSDR-Airband', desc: 'Calls found on a real 45-second London recording with seven busy channels.', signal: 'ahead' },
   { n: '14 : 8', name: 'DJI DroneID vs DroneSecurity', desc: 'Bursts decoded from the two public off-air recordings.', signal: 'ahead' },
   { n: '2.7 dB', name: 'RS41 vs auto_rx', desc: 'Weaker signals decoded on the same noisy files, and ahead on eight more sonde types.', signal: 'ahead' },
-  { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Equal to its best model in 60% of the CPU, and 87 to 80 against its default.', signal: 'ahead' },
+  { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Equal to its model 2 in 60% of the CPU, and 87 to 80 against its default.', signal: 'ahead' },
   { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, with code line controls and indications read to bits. Not yet run against ATCS Monitor.', signal: 'unproven' },
 ];
 
