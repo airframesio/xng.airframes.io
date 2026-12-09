@@ -115,7 +115,9 @@ export default function Compare() {
         <li>
           <strong>One radio, many channels, several modes.</strong> A polyphase channelizer pulls any number of
           channels from one capture, and modes that fit in the same capture share the radio (ACARS and VDL2 on
-          one Airspy, sondes beside AIS). Most single-mode tools want a radio each.
+          one Airspy, sondes beside AIS). Most single-mode tools want a radio each. In v0.36.0 a 16-channel
+          ACARS plan on a 10 MS/s capture costs about 12% of a core, down from 45%, and plans at 12.5 to 20 MS/s
+          now run.
         </li>
         <li>
           <strong>One message model and one set of outputs.</strong> JSON, MQTT, ZMQ, Prometheus, SBS, Beast,
