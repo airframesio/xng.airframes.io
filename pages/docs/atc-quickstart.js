@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { RELEASE_VERSION } from '../../lib/modes';
 import DocsLayout from '../../components/DocsLayout';
 import CodeBlock from '../../components/CodeBlock';
 import Callout from '../../components/Callout';
@@ -32,7 +33,7 @@ export default function AtcQuickstart() {
       </p>
       <CodeBlock
         lang="bash"
-        code={`sudo apt install ./xng-0.36.0-arm64.deb   # 64-bit Pi OS; pick the amd64 or armhf .deb to match your machine
+        code={`sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb   # 64-bit Pi OS; pick the amd64 or armhf .deb to match your machine
 xng devices                                # every SDR should be listed`}
       />
       <Callout type="warn">
