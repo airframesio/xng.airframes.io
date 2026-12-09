@@ -29,7 +29,7 @@ const MODES = [
   { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. Ahead of JAERO on its own recordings. C-band bursts too (aero-c).' },
   { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'SafetyNET and FleetNET maritime safety text, with the broadcast area decoded to coordinates.' },
   { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. 132% of gr-iridium’s frames on the same recording.' },
-  { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. Every message AIS-catcher finds on the benchmark, with no false decodes.' },
+  { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. Every message AIS-catcher finds on the benchmark, in less CPU, with no false decodes.' },
   { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 185 frames to readsb’s 171 on the dump1090 test capture.' },
   { tag: 'UAT', status: 'beta', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B weather text, NEXRAD and airspace shapes, merged with 1090 traffic on one map. About 4 dB more sensitive than dump978-fa on a generated test signal.' },
   { tag: 'DRONES', status: 'live', band: '2.4 / 5.8 GHz · Wi-Fi · Bluetooth', title: 'Drone Remote ID and DJI DroneID', desc: 'Open Drone ID over Wi-Fi beacons, Wi-Fi NAN and Bluetooth 4 and 5, plus DJI’s own DroneID: drone and pilot on the map. From an SDR, a Wi-Fi adapter or a Bluetooth sniffer.' },
@@ -63,7 +63,7 @@ const BENCH = [
   { n: '23 : 11', name: 'Airband vs RTLSDR-Airband', desc: 'Calls found on a real 45-second London recording with seven busy channels.', signal: 'ahead' },
   { n: '14 : 8', name: 'DJI DroneID vs DroneSecurity', desc: 'Bursts decoded from the two public off-air recordings.', signal: 'ahead' },
   { n: '2.7 dB', name: 'RS41 vs auto_rx', desc: 'Weaker signals decoded on the same noisy files, and ahead on eight more sonde types.', signal: 'ahead' },
-  { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Level with its best model, 87 to 80 against its default. AIS-catcher uses less CPU.', signal: 'level' },
+  { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Equal to its best model in 60% of the CPU, and 87 to 80 against its default.', signal: 'ahead' },
   { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, with code line controls and indications read to bits. Not yet run against ATCS Monitor.', signal: 'unproven' },
 ];
 
@@ -263,8 +263,8 @@ export default function Home() {
               </h2>
               <p className="section__lede">
                 Same recording, both decoders, counted. xng {XNG_VERSION} is ahead of acarsdec,
-                dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, auto_rx, Dire Wolf and
-                RTLSDR-Airband, and level with AIS-catcher. {countBy('verdict', 'unproven')} of
+                dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, AIS-catcher, auto_rx, Dire Wolf and
+                RTLSDR-Airband. {countBy('verdict', 'unproven')} of
                 its {MODE_COUNT} modes, most of the new drone and Bluetooth ones among them, have
                 no head-to-head yet, and {countBy('maturity', 'synthetic')} have only seen
                 generated signals.

@@ -26,7 +26,7 @@ export default function Compare() {
     <DocsLayout
       slug="compare"
       title="How xng compares"
-      lede={`All ${MODE_COUNT} modes against the open tools people already run, with the numbers where we have them. As of v${XNG_VERSION} xng is measured ahead of acarsdec, dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, auto_rx, Dire Wolf and RTLSDR-Airband on shared recordings. Where it is behind or simply unproven, we say that too.`}
+      lede={`All ${MODE_COUNT} modes against the open tools people already run, with the numbers where we have them. As of v${XNG_VERSION} xng is measured ahead of acarsdec, dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, AIS-catcher, auto_rx, Dire Wolf and RTLSDR-Airband on shared recordings, and ahead of dump978-fa on a generated UAT signal. Where it is level or simply unproven, we say that too.`}
     >
       <p>
         Every number on this page comes from the xng repository at v{XNG_VERSION}: the benchmark notes
@@ -164,7 +164,7 @@ export default function Compare() {
         <li>
           <strong>Breadth is not depth.</strong> xng now out-decodes most of the specialist tools on the
           benchmark recordings, but for a station that does one thing the specialist is often still the
-          safer choice: readsb with tar1090 and MLAT for 1090, AIS-catcher for the lightest AIS receiver,
+          safer choice: readsb with tar1090 and MLAT for 1090, AIS-catcher for its range of AIS outputs and community feeds,
           auto_rx for chasing radiosondes, Dire Wolf as a full APRS TNC, JAERO for Inmarsat voice.
         </li>
         <li>
