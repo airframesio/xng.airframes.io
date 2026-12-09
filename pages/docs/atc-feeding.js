@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { RELEASE_VERSION } from '../../lib/modes';
 import DocsLayout from '../../components/DocsLayout';
 import CodeBlock from '../../components/CodeBlock';
 import Callout from '../../components/Callout';
@@ -39,7 +40,7 @@ export default function AtcFeeding() {
       <CodeBlock
         lang="bash"
         code={`# Debian / Ubuntu / Pi OS (pick the .deb for your machine from the releases page)
-sudo apt install ./xng-0.35.1-arm64.deb
+sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb
 xng devices        # the RTL-SDR should be listed`}
       />
 

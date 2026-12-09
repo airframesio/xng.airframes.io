@@ -2,6 +2,7 @@ import Link from 'next/link';
 import DocsLayout from '../../components/DocsLayout';
 import CodeBlock from '../../components/CodeBlock';
 import Callout from '../../components/Callout';
+import { XNG_VERSION, RELEASE_VERSION, RELEASE_PENDING } from '../../lib/modes';
 
 export default function Install() {
   return (
@@ -30,12 +31,20 @@ export default function Install() {
         <code>SHA256SUMS</code> file.
       </p>
 
+      {RELEASE_PENDING && (
+        <Callout type="note">
+          v{XNG_VERSION} is being released. Until its packages are published, the downloads are v{RELEASE_VERSION},
+          which does not have the drone and Bluetooth modes or the newer UAT, AIS and ATCS work described on
+          this site. To use those today, build from source.
+        </Callout>
+      )}
+
       <h3>Debian, Ubuntu, Raspberry Pi</h3>
       <p>The package declares its runtime dependencies, so <code>apt</code> installs SoapySDR and the Airspy libraries automatically:</p>
       <CodeBlock
         lang="bash"
         code={`# download the .deb for your architecture from the releases page, then:
-sudo apt install ./xng-0.35.1-arm64.deb    # armhf: xng-0.35.1-armhf.deb, x86: -amd64.deb
+sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb    # armhf: xng-${RELEASE_VERSION}-armhf.deb, x86: -amd64.deb
 
 xng --version`}
       />
@@ -43,8 +52,8 @@ xng --version`}
       <h3>Linux / macOS tarball</h3>
       <CodeBlock
         lang="bash"
-        code={`tar xzf xng-v0.35.1-x86_64-unknown-linux-gnu.tar.gz
-sudo cp xng-v0.35.1-x86_64-unknown-linux-gnu/xng /usr/local/bin/
+        code={`tar xzf xng-v${RELEASE_VERSION}-x86_64-unknown-linux-gnu.tar.gz
+sudo cp xng-v${RELEASE_VERSION}-x86_64-unknown-linux-gnu/xng /usr/local/bin/
 xng --version`}
       />
       <p>

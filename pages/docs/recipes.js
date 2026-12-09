@@ -57,6 +57,34 @@ export default function Recipes() {
       <CodeBlock lang="bash" code={`xng listen --sdr driver=airspyhf --mode hfdl -r 768000 -c 10060.000k \\
     --channels 10027k,10060k,10063k,10081k --aircraft-db aircraft.csv --sbs 0.0.0.0:30003`} />
 
+      <h2>Drones on a map</h2>
+      <p>
+        Remote ID needs no SDR: a Wi-Fi adapter in monitor mode (Linux) or a Bluetooth sniffer is enough.
+        DJI DroneID, analog FPV video and link detection need a radio that samples 10 to 20 MS/s at 2.4 or
+        5.8 GHz. Control links on 868 and 915 MHz and FPV video on 1.2 and 1.3 GHz are also covered, with a radio that tunes there. Everything lands in the dashboard’s Drones tab; drones that report a position are on the
+        map with their operator.
+      </p>
+      <CodeBlock lang="bash" code={`# Remote ID and DJI DroneID from a Wi-Fi adapter already in monitor mode
+sudo xng wifi --iface wlan1 --http 0.0.0.0:8080
+
+# Remote ID over Bluetooth 5 long range, from an nRF Sniffer.
+# Replace NRF_IFACE with the sniffer's name or number from: tshark -D
+xng ble-sniff --http 0.0.0.0:8080 -- tshark -i NRF_IFACE -w -
+
+# DJI DroneID (OcuSync) from an SDR
+xng listen --mode dji-droneid -r 15360000 -c 2429.5M --channels 2429.5 --http 0.0.0.0:8080
+
+# Find analog FPV video on 5.8 GHz, sweeping bands A, B, E, F and R
+xng listen --sdr driver=hackrf -m fpv -r 20000000 -c 5800M --fpv-scan 5g8 --http 0.0.0.0:8080
+
+# Encrypted control and video links (OcuSync, ExpressLRS, ...), named by family
+xng listen --sdr driver=hackrf -m drone-link -r 20000000 -c 2440M --channels 2440 --http 0.0.0.0:8080`} />
+      <p>
+        To watch an analog video feed, run <code>-m analog-video</code> centred on its carrier and open{' '}
+        <code>/video</code> on the dashboard. See <Link href="/docs/compare#rid-wifi">How xng compares</Link>{' '}
+        for what each of these has and has not been tested on.
+      </p>
+
       <h2>Meshtastic and MeshCore nodes on a map</h2>
       <p>
         Meshtastic LongFast in the US sits at 906.875 MHz, MeshCore's US settings at 910.525 MHz.

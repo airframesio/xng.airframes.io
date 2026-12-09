@@ -16,7 +16,9 @@ export default function Cli() {
           <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr><td><code>listen</code></td><td>Decode live from an SDR (multi-channel; mode via <code>--mode</code>).</td></tr>
-            <tr><td><code>decode</code></td><td>Decode from a recorded IQ file.</td></tr>
+            <tr><td><code>decode</code></td><td>Decode from a recorded IQ file, a WAV of receiver audio, or (for <code>--mode rid-bt</code>) a Bluetooth capture.</td></tr>
+            <tr><td><code>wifi</code></td><td>Drone Remote ID and DJI DroneID from Wi-Fi: a pcap (<code>--pcap</code>) or a monitor-mode adapter (<code>--iface</code>, Linux).</td></tr>
+            <tr><td><code>ble-sniff</code></td><td>Bluetooth 4 and 5 advertising, including long-range Remote ID, from a sniffer’s capture or its live output.</td></tr>
             <tr><td><code>tui</code></td><td>Interactive terminal UI — live, or replay a file with <code>--file</code>.</td></tr>
             <tr><td><code>scan</code></td><td>Auto-scan known frequency plans and propose a ready-to-run config.</td></tr>
             <tr><td><code>survey</code></td><td>Soak-test one mode across all channels; report per-channel stats and advice.</td></tr>
@@ -58,6 +60,13 @@ export default function Cli() {
         <div className="deflist__row"><code>--aircraft-db &lt;csv&gt;</code><p>tar1090 / Mictronics database for registration and type tagging. Also maps an ACARS registration back to its ICAO address, so ACARS positions can go out on SBS.</p></div>
         <div className="deflist__row"><code>--airframes-transport quic</code><p>Send every Airframes feed the gateway takes over one connection to the feed gateway (<code>feed.airframes.io:5580</code>); the rest keep their per-port ingest. See <Link href="/docs/configuration">Configuration</Link>.</p></div>
         <div className="deflist__row"><code>--iridium-satmap</code><p>SGP4 satellite labeling for Iridium (fetches Iridium-NEXT TLEs from Celestrak, or give a TLE file). Also turns on receiver location from ring-alert Doppler; set <code>XNG_IRIDIUM_LOCATE=off</code> to skip it.</p></div>
+      </div>
+
+      <h2>Drone flags</h2>
+      <div className="deflist">
+        <div className="deflist__row"><code>--fpv-scan 5g8</code><p>With <code>--mode fpv</code>: retune the radio across a band group (<code>5g8</code>, <code>5g3</code>, <code>1g2</code>, <code>all</code>) to find analog video transmitters on any channel.</p></div>
+        <div className="deflist__row"><code>--ble5-coded-only</code><p>With <code>--mode ble5</code>: only the long-range Coded PHY, which is what Remote ID uses.</p></div>
+        <div className="deflist__row"><code>XNG_DRONERF_PROFILES=file.json</code><p>Environment variable for <code>--mode drone-rf</code>: add your own device profiles to the 45 built in.</p></div>
       </div>
 
       <h2>LoRa mesh flags</h2>

@@ -22,6 +22,9 @@ export default function InputsOutputs() {
             <tr><td>SDRplay RSP</td><td><code>driver=sdrplay</code></td><td>Via SoapySDR.</td></tr>
             <tr><td>HackRF, LimeSDR, USRP, BladeRF…</td><td>SoapySDR module</td><td>Anything with a SoapySDR driver works.</td></tr>
             <tr><td>IQ files</td><td><code>xng decode &lt;file&gt;</code></td><td><code>cf32</code> / <code>cs16</code> / <code>cs8</code> / <code>cu8</code>, guessed from the extension. No hardware needed.</td></tr>
+            <tr><td>Receiver audio</td><td><code>xng decode &lt;file&gt;.wav</code></td><td>A mono WAV from a scanner or <code>rtl_fm</code> (or <code>-f audio</code>), for the modes carried on FM audio: POCSAG, FLEX, EOT, APRS.</td></tr>
+            <tr><td>Wi-Fi capture or adapter</td><td><code>xng wifi</code></td><td>Drone Remote ID and DJI DroneID from Wi-Fi: <code>--pcap file</code> (or <code>-</code> for a stream), or <code>--iface wlan1</code> for a monitor-mode adapter on Linux. No SDR needed.</td></tr>
+            <tr><td>Bluetooth sniffer capture</td><td><code>xng ble-sniff</code> · <code>xng decode --mode rid-bt</code></td><td>pcap, pcapng or btsnoop from an nRF52840, TI or Sniffle sniffer or a phone log, as a file, a pipe or a sniffer command’s output.</td></tr>
             <tr><td>External decoders</td><td><code>xng extern</code></td><td>Wrap <code>dumphfdl</code> / <code>dumpvdl2</code> / <code>acarsdec</code> output onto the xng bus.</td></tr>
           </tbody>
         </table>
@@ -45,6 +48,7 @@ export default function InputsOutputs() {
         <div className="deflist__row"><code>HF — HFDL</code><p>An HF-capable SDR (Airspy HF+ / Discovery, SDRplay) and an HF antenna.</p></div>
         <div className="deflist__row"><code>L-band — Aero, STD-C, Iridium</code><p>A patch/L-band antenna with an LNA. Iridium does best on an Airspy R2 sampling wide.</p></div>
         <div className="deflist__row"><code>1090 MHz — ADS-B</code><p>A passive 1090 antenna. <code>--receiver-pos lat,lon</code> unlocks surface positions.</p></div>
+        <div className="deflist__row"><code>2.4 / 5.8 GHz — drones</code><p>A radio that samples 10 to 20 MS/s up there (HackRF, LimeSDR, USRP, BladeRF) for DJI DroneID, Remote ID from IQ, link detection, fingerprinting and FPV video. Remote ID alone needs only a Wi-Fi adapter or a Bluetooth sniffer.</p></div>
       </div>
 
       <h2>Outputs</h2>
@@ -64,7 +68,7 @@ export default function InputsOutputs() {
             <tr><td><code>--mqtt mqtt://…</code></td><td>JSON to <code>&lt;prefix&gt;/&lt;mode&gt;</code> on an MQTT broker</td></tr>
             <tr><td><code>--asf2-grpc</code> / <code>--asf2-quic</code></td><td>asf-2.0 multiplexed feeding over gRPC / QUIC</td></tr>
             <tr><td><code>--gsmtap [addr]</code></td><td>Iridium GSM frames to Wireshark via GSMTAP</td></tr>
-            <tr><td><code>--http 0.0.0.0:8080</code></td><td>Live web dashboard + data API + geo export (plus the <code>/airband</code> listening page)</td></tr>
+            <tr><td><code>--http 0.0.0.0:8080</code></td><td>Live web dashboard + data API + geo export (plus the <code>/airband</code> listening page and the <code>/video</code> live analog video page)</td></tr>
             <tr><td><code>--record-dir</code> · <code>--icecast</code> · <code>--audio-udp</code></td><td>Airband audio: recordings (WAV/Opus), Icecast streams, PCM over UDP</td></tr>
             <tr><td><code>--atc-feed</code></td><td>Airband audio to the Airframes ATC network (after <code>xng atc login</code>)</td></tr>
           </tbody>
@@ -84,8 +88,8 @@ export default function InputsOutputs() {
       <h2>The web dashboard</h2>
       <p>
         <code>--http</code> serves a dark, live map and a tabbed entity table — aircraft (Mode S / UAT
-        / HFDL / ACARS merged by ICAO), ships (AIS), beacons, trains, pagers, and satellites — plus a
-        streaming message panel with per-mode filter chips, position trails, and Iridium beam overlays.
+        / HFDL / ACARS merged by ICAO), ships (AIS), drones with their operators, Bluetooth devices,
+        beacons, trains, pagers, and satellites — plus a streaming message panel with per-mode filter chips, position trails, and Iridium beam overlays.
       </p>
       <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode adsb --channels 1090 \\
     --receiver-pos 47.62,-122.35 --http 0.0.0.0:8080
@@ -95,6 +99,7 @@ export default function InputsOutputs() {
         <div className="deflist__row"><code>/data/aircraft.json</code><p>tar1090 / graphs1090 / VRS compatible — point those tools straight at it.</p></div>
         <div className="deflist__row"><code>/data/export.geojson · .gpx · .kml</code><p>RFC 7946 GeoJSON, GPX 1.1, and OGC KML 2.2 exports.</p></div>
         <div className="deflist__row"><code>/airband</code><p>Airband channels, scanner controls, recent transmissions, and listening in the browser. See <Link href="/docs/airband">Airband voice &amp; ATC</Link>.</p></div>
+        <div className="deflist__row"><code>/video</code><p>The live picture from an analog FPV video carrier (<code>--mode analog-video</code>), with an MJPEG stream at <code>/video/stream</code>. FPV detections in the Drones tab link to it.</p></div>
         <div className="deflist__row"><code>/api/state</code><p>Cross-mode distress surface — ADS-B 7500/7600/7700, AIS SART/MOB/EPIRB, STD-C/DSC distress, SARSAT 406.</p></div>
       </div>
 
