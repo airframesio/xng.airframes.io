@@ -64,7 +64,7 @@ const BENCH = [
   { n: '14 : 8', name: 'DJI DroneID vs DroneSecurity', desc: 'Bursts decoded from the two public off-air recordings.', signal: 'ahead' },
   { n: '2.7 dB', name: 'RS41 vs auto_rx', desc: 'Weaker signals decoded on the same noisy files, and ahead on eight more sonde types.', signal: 'ahead' },
   { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Level with its best model, 87 to 80 against its default. AIS-catcher uses less CPU.', signal: 'level' },
-  { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, but the messages inside are not interpreted yet.', signal: 'behind' },
+  { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, with code line controls and indications read to bits. Not yet run against ATCS Monitor.', signal: 'unproven' },
 ];
 
 const STEPS = [
