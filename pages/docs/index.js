@@ -88,7 +88,7 @@ export default function DocsIntro() {
       <p>
         xng is at <strong>v{XNG_VERSION}</strong> with {MODE_COUNT} decoder modes: pre-1.0 but actively
         developed and already feeding production Airframes from live stations. {countBy('maturity', 'offair')}{' '}
-        modes (ACARS, VDL2, HFDL, Aero, STD-C, Iridium, AIS, Mode S/ADS-B, UAT, radiosondes, NAVTEX and FLEX)
+        modes (ACARS, VDL2, HFDL, Aero, STD-C, Iridium, AIS, Mode S/ADS-B, UAT, radiosondes, NAVTEX, FLEX, DME, VOR and ILS)
         decode real off-air signals, most of them fenced by CI regression gates. The other{' '}
         {countBy('maturity', 'synthetic')} are spec-anchored with demods proven only on generated signals so
         far. The <Link href="/docs/modes">modes page</Link> says exactly where each one stands, and{' '}
