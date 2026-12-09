@@ -67,8 +67,9 @@ export default function Recipes() {
       <CodeBlock lang="bash" code={`# Remote ID and DJI DroneID from a Wi-Fi adapter already in monitor mode
 sudo xng wifi --iface wlan1 --http 0.0.0.0:8080
 
-# Remote ID over Bluetooth 5 long range, from an nRF Sniffer
-xng ble-sniff --http 0.0.0.0:8080 -- tshark -i <nRF Sniffer interface> -w -
+# Remote ID over Bluetooth 5 long range, from an nRF Sniffer.
+# Replace NRF_IFACE with the sniffer's name or number from: tshark -D
+xng ble-sniff --http 0.0.0.0:8080 -- tshark -i NRF_IFACE -w -
 
 # DJI DroneID (OcuSync) from an SDR
 xng listen --mode dji-droneid -r 15360000 -c 2429.5M --channels 2429.5 --http 0.0.0.0:8080

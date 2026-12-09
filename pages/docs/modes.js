@@ -75,7 +75,8 @@ export default function Modes() {
         </li>
         <li>
           <strong>Local only</strong>: time signals, VOR and ILS, the drone link, fingerprint and FPV video
-          detections and the Bluetooth modes are measurements for your own station.
+          detections and the Bluetooth scanning modes (<code>ble</code>, <code>ble5</code>, <code>bt-classic</code>) are
+          measurements for your own station. Remote ID over Bluetooth is under Not yet, above.
         </li>
       </ul>
 

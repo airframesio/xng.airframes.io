@@ -18,7 +18,7 @@ const SOCIAL_IMAGE = `${SITE_URL}/xng-social.png`;
 const STATS = [
   [String(MODE_COUNT), 'Decoder modes from one binary'],
   ['1', 'SDR can watch many channels'],
-  [String(countBy('verdict', 'ahead')), 'Modes measured ahead of the best open tool'],
+  [String(countBy('verdict', 'ahead')), 'Modes rated ahead of the best open tool'],
   ['MIT', 'Or Apache-2.0 — permissive'],
 ];
 
@@ -37,7 +37,7 @@ const MODES = [
   { tag: 'SONDE', status: 'live', band: '400–406 MHz · 1680 MHz', title: 'Radiosondes', desc: 'Every type auto_rx decodes, RS41 and RS92 to MTS01, with a band scan that finds every sonde. Holds weaker signals than auto_rx on all nine types measured.' },
   { tag: 'AIRBAND', status: 'live', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network. Found 23 of 23 calls where RTLSDR-Airband found 11.' },
   { tag: 'NAVAIDS', status: 'live', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring, checked on real stations. On generated signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
-  { tag: 'DISTRESS', status: 'live', band: '406 MHz · VHF ch. 70 · 518 kHz', title: 'SARSAT, DSC and NAVTEX', desc: 'First- and second-generation 406 MHz beacons, DSC distress calls on channel 70 and MF/HF, and NAVTEX safety broadcasts, all on real recordings.' },
+  { tag: 'DISTRESS', status: 'live', band: '406 MHz · VHF ch. 70 · 518 kHz', title: 'SARSAT, DSC and NAVTEX', desc: 'First- and second-generation 406 MHz beacons, DSC distress calls on channel 70 and MF/HF, and NAVTEX safety broadcasts. Proven on real recordings, except MF/HF DSC, which has only been checked on generated signals.' },
   { tag: 'APRS', status: 'live', band: '144.39 / 144.80 / 145.825 MHz', title: 'APRS / AX.25', desc: 'Every regional channel and the ISS at once. More packets than Dire Wolf at its best settings on the WA8LMF test CD.' },
   { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic, MeshCore and FANET', desc: 'A native LoRa receiver for both mesh networks and for FANET paraglider and UAV trackers: text, positions, node info, weather and telemetry.' },
   { tag: '+9', status: 'beta', band: 'paging · rail · Bluetooth · light aircraft · time', title: 'POCSAG, FLEX, EOT, ATCS, Bluetooth, ADS-L, VDES, time', desc: 'More decoders on --mode. Paging, rail telemetry and time stations read real recordings; Bluetooth Classic, Bluetooth 5, ADS-L and VDES are proven on generated signals so far.' },
