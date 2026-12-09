@@ -61,7 +61,7 @@ export default function Recipes() {
       <p>
         Remote ID needs no SDR: a Wi-Fi adapter in monitor mode (Linux) or a Bluetooth sniffer is enough.
         DJI DroneID, analog FPV video and link detection need a radio that samples 10 to 20 MS/s at 2.4 or
-        5.8 GHz. Everything lands in the dashboard’s Drones tab; drones that report a position are on the
+        5.8 GHz. Control links on 868 and 915 MHz and FPV video on 1.2 and 1.3 GHz are also covered, with a radio that tunes there. Everything lands in the dashboard’s Drones tab; drones that report a position are on the
         map with their operator.
       </p>
       <CodeBlock lang="bash" code={`# Remote ID and DJI DroneID from a Wi-Fi adapter already in monitor mode
