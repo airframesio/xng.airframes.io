@@ -38,7 +38,7 @@ export default function Cli() {
       <h2>Global flags</h2>
       <div className="deflist">
         <div className="deflist__row"><code>-v / -vv / -vvv</code><p>Increasing verbosity.</p></div>
-        <div className="deflist__row"><code>--decode-threads &lt;n&gt;</code><p>Worker threads for decoding. Defaults to all cores — matters most for the Iridium burst hunter.</p></div>
+        <div className="deflist__row"><code>--decode-threads &lt;n&gt;</code><p>Worker threads for decoding. Defaults to all cores. Matters most for Iridium, where bursts are demodulated on these workers.</p></div>
       </div>
 
       <h2>Tuning flags</h2>
@@ -64,6 +64,7 @@ export default function Cli() {
 
       <h2>Drone flags</h2>
       <div className="deflist">
+        <div className="deflist__row"><code>--airframes-drones</code><p>With <code>--feed-airframes</code>: also feed drone detections (Remote ID, DJI DroneID, drone links, RF fingerprints, FPV video) to Airframes. Off by default, because a report says where someone nearby is flying and Remote ID says where the pilot stands. They go through the feed gateway once it lists those modes. New in 0.37.0.</p></div>
         <div className="deflist__row"><code>--fpv-scan 5g8</code><p>With <code>--mode fpv</code>: retune the radio across a band group (<code>5g8</code>, <code>5g3</code>, <code>1g2</code>, <code>all</code>) to find analog video transmitters on any channel.</p></div>
         <div className="deflist__row"><code>--ble5-coded-only</code><p>With <code>--mode ble5</code>: only the long-range Coded PHY, which is what Remote ID uses.</p></div>
         <div className="deflist__row"><code>XNG_DRONERF_PROFILES=file.json</code><p>Environment variable for <code>--mode drone-rf</code>: add your own device profiles to the 45 built in.</p></div>

@@ -121,6 +121,24 @@ auto-suffix = true         # → XX-KSEA-ACARS / -VDL2 / -HFDL / -AIS
 enabled = false            # decode HFDL locally, but do not feed it`}
       />
 
+      <h2>Drone detections</h2>
+      <p>
+        New in 0.37.0. Drone detections are not fed to Airframes unless you ask: a report says where
+        someone nearby is flying, and Remote ID also says where the pilot stands. <code>drones = true</code>{' '}
+        (or <code>--airframes-drones</code> on the command line) turns feeding on for <code>rid-wifi</code>,{' '}
+        <code>rid-bt</code>, <code>dji-droneid</code>, <code>drone-link</code>, <code>drone-rf</code> and{' '}
+        <code>fpv</code>, all with the one switch. They go through the feed gateway once it lists those
+        modes. Drone sightings that come out of the general Bluetooth modes (<code>ble</code>,{' '}
+        <code>ble5</code>) follow those modes, not this switch.
+      </p>
+      <CodeBlock
+        lang="toml"
+        code={`[outputs.airframes]
+enabled = true
+station-id = "XX-KSEA"
+drones = true              # off by default`}
+      />
+
       <h2>One connection to Airframes (QUIC)</h2>
       <p>
         New in 0.29.0: <code>transport = "quic"</code> in <code>[outputs.airframes]</code> (or{' '}
