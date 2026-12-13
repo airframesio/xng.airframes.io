@@ -9,6 +9,7 @@ const FEED_SHORT = {
   atc: 'ATC network',
   partners: 'Never (ADS-B networks)',
   pending: 'Not yet',
+  optin: 'Opt-in',
   local: 'Local only',
 };
 
@@ -66,17 +67,26 @@ export default function Modes() {
           <strong>ATC network</strong>: airband voice, through <Link href="/docs/atc-feeding">xng atc</Link>.
         </li>
         <li>
-          <strong>Not yet</strong>: decoded locally, no Airframes ingest so far. That includes drone Remote
-          ID and DJI DroneID.
+          <strong>Not yet</strong>: decoded locally, no Airframes ingest so far. That includes the rail
+          modes (ATCS, ITC, EOT), paging, APRS and the mesh networks.
+        </li>
+        <li>
+          <strong>Opt-in</strong>: drone detections (<code>rid-wifi</code>, <code>rid-bt</code>,{' '}
+          <code>dji-droneid</code>, <code>drone-link</code>, <code>drone-rf</code>, <code>fpv</code>). A drone
+          report says where someone nearby is flying, and Remote ID also says where the pilot stands, so
+          they are never fed unless you ask. Since v0.37.0, <code>--airframes-drones</code> with{' '}
+          <code>--feed-airframes</code>, or <code>drones = true</code> under{' '}
+          <code>[outputs.airframes]</code>, turns it on for all six. They go through the feed gateway once
+          it lists those modes; <code>xng airframes ingests</code> shows what it takes today.
         </li>
         <li>
           <strong>Never</strong>: ADS-B and UAT. Airframes doesn’t ingest them; send Beast or SBS to the ADS-B
           networks instead.
         </li>
         <li>
-          <strong>Local only</strong>: time signals, VOR and ILS, the drone link, fingerprint and FPV video
-          detections and the Bluetooth scanning modes (<code>ble</code>, <code>ble5</code>, <code>bt-classic</code>) are
-          measurements for your own station. Remote ID over Bluetooth is under Not yet, above.
+          <strong>Local only</strong>: time signals, VOR and ILS, the analog video picture and the Bluetooth
+          scanning modes (<code>ble</code>, <code>ble5</code>, <code>bt-classic</code>) are measurements for
+          your own station. Remote ID over Bluetooth is under Opt-in, above.
         </li>
       </ul>
 

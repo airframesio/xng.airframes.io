@@ -26,7 +26,7 @@ export default function Compare() {
     <DocsLayout
       slug="compare"
       title="How xng compares"
-      lede={`All ${MODE_COUNT} modes against the open tools people already run, with the numbers where we have them. As of v${XNG_VERSION} xng is measured ahead of acarsdec, dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, AIS-catcher, auto_rx, Dire Wolf and RTLSDR-Airband on shared recordings, and ahead of dump978-fa on a generated UAT signal. Where it is level or simply unproven, we say that too.`}
+      lede={`All ${MODE_COUNT} modes against the open tools people already run, with the numbers where we have them. As of v${XNG_VERSION} xng is measured ahead of acarsdec, dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, iridium-observatory, AIS-catcher, auto_rx, Dire Wolf, RTLSDR-Airband and the ITC monitors itcmon and OpenITC on shared recordings, and ahead of dump978-fa on a generated UAT signal. Where it is level or simply unproven, we say that too.`}
     >
       <p>
         Every number on this page comes from the xng repository at v{XNG_VERSION}: the benchmark notes
@@ -108,8 +108,8 @@ export default function Compare() {
       <ul>
         <li>
           <strong>One program, {MODE_COUNT} modes.</strong> The alternative is acarsdec, dumpvdl2, dumphfdl,
-          JAERO, gr-iridium, AIS-catcher, readsb, dump978, auto_rx, multimon-ng, Dire Wolf, RTLSDR-Airband and,
-          for drones, a Remote ID receiver, a DJI DroneID script and an FPV scanner, each with its own CLI,
+          JAERO, gr-iridium, AIS-catcher, readsb, dump978, auto_rx, multimon-ng, Dire Wolf, RTLSDR-Airband,
+          itcmon for rail and, for drones, a Remote ID receiver, a DJI DroneID script and an FPV scanner, each with its own CLI,
           output format and update cycle.
         </li>
         <li>
@@ -158,7 +158,7 @@ export default function Compare() {
         </li>
         <li>
           <strong>{unproven} modes have no honest head-to-head yet.</strong> That includes most of the drone
-          and Bluetooth modes, which are new in v{XNG_VERSION}: the tools they would be compared with either
+          and Bluetooth modes, which arrived in v0.36.0: the tools they would be compared with either
           need their own hardware or could not be run on a recording.
         </li>
         <li>
@@ -181,8 +181,10 @@ export default function Compare() {
           {MODES.filter((m) => m.feed === 'pending')
             .map((m) => m.flag)
             .join(', ')}
-          . ADS-B and UAT are never fed to Airframes by design (send them to ADS-B networks), and the
-          detection, Bluetooth, time, VOR and ILS modes are local measurements.
+          . Drone detections are a separate case: they are off by default and go to Airframes only when
+          you turn them on with <code>--airframes-drones</code>, once the feed gateway lists those modes. ADS-B
+          and UAT are never fed to Airframes by design (send them to ADS-B networks), and the
+          Bluetooth, analog video, time, VOR and ILS modes are local measurements.
         </li>
       </ul>
 

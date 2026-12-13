@@ -28,19 +28,19 @@ const MODES = [
   { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. More frames than dumphfdl at half its CPU.' },
   { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. Ahead of JAERO on its own recordings. C-band bursts too (aero-c).' },
   { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'SafetyNET and FleetNET maritime safety text, with the broadcast area decoded to coordinates.' },
-  { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. 132% of gr-iridium’s frames on the same recording.' },
+  { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. Runs live on the whole band, with more frames than iridium-observatory and gr-iridium on shared recordings.' },
   { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. Every message AIS-catcher finds on the benchmark, in less CPU, with no false decodes.' },
   { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 185 frames to readsb’s 171 on the dump1090 test capture.' },
   { tag: 'UAT', status: 'beta', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B weather text, NEXRAD and airspace shapes, merged with 1090 traffic on one map. About 4 dB more sensitive than dump978-fa on a generated test signal.' },
-  { tag: 'DRONES', status: 'live', band: '2.4 / 5.8 GHz · Wi-Fi · Bluetooth', title: 'Drone Remote ID and DJI DroneID', desc: 'Open Drone ID over Wi-Fi beacons, Wi-Fi NAN and Bluetooth 4 and 5, plus DJI’s own DroneID: drone and pilot on the map. From an SDR, a Wi-Fi adapter or a Bluetooth sniffer.' },
-  { tag: 'FPV', status: 'live', band: '5.8 GHz · 1.2 GHz · PAL / NTSC', title: 'FPV video and drone links', desc: 'Finds analog FPV transmitters and shows their picture live in the browser. Names encrypted control and video links by family, and drones by make and model from their RF alone.' },
+  { tag: 'DRONES', status: 'live', band: '2.4 / 5.8 GHz · Wi-Fi · Bluetooth', title: 'Drone Remote ID and DJI DroneID', desc: 'Open Drone ID over Wi-Fi beacons, Wi-Fi NAN and Bluetooth 4 and 5, plus DJI’s own DroneID: drone and pilot on the map. From an SDR, a Wi-Fi adapter or a Bluetooth sniffer. Feeding them to Airframes is off unless you turn it on.' },
+  { tag: 'FPV', status: 'live', band: '5.8 GHz · 1.2 GHz · PAL / NTSC', title: 'FPV video and drone links', desc: 'Finds analog FPV transmitters and shows their picture live in the browser. Names encrypted control and video links by family, and drones by make and model from their RF alone. One drone-link pass also names drones that fly over ordinary Wi-Fi and Bluetooth.' },
   { tag: 'SONDE', status: 'live', band: '400–406 MHz · 1680 MHz', title: 'Radiosondes', desc: 'Every type auto_rx decodes, RS41 and RS92 to MTS01, with a band scan that finds every sonde. Holds weaker signals than auto_rx on all nine types measured.' },
   { tag: 'AIRBAND', status: 'live', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network. Found 23 of 23 calls where RTLSDR-Airband found 11.' },
   { tag: 'NAVAIDS', status: 'live', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring, checked on real stations. On generated signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
   { tag: 'DISTRESS', status: 'live', band: '406 MHz · VHF ch. 70 · 518 kHz', title: 'SARSAT, DSC and NAVTEX', desc: 'First- and second-generation 406 MHz beacons, DSC distress calls on channel 70 and MF/HF, and NAVTEX safety broadcasts. Proven on real recordings, except MF/HF DSC, which has only been checked on generated signals.' },
-  { tag: 'APRS', status: 'live', band: '144.39 / 144.80 / 145.825 MHz', title: 'APRS / AX.25', desc: 'Every regional channel and the ISS at once. More packets than Dire Wolf at its best settings on the WA8LMF test CD.' },
   { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic, MeshCore and FANET', desc: 'A native LoRa receiver for both mesh networks and for FANET paraglider and UAV trackers: text, positions, node info, weather and telemetry.' },
-  { tag: '+9', status: 'beta', band: 'paging · rail · Bluetooth · light aircraft · time', title: 'POCSAG, FLEX, EOT, ATCS, Bluetooth, ADS-L, VDES, time', desc: 'More decoders on --mode. Paging, rail telemetry and time stations read real recordings; Bluetooth Classic, Bluetooth 5, ADS-L and VDES are proven on generated signals so far.' },
+  { tag: 'RAIL', status: 'live', band: '220 MHz · 450 MHz · 900 MHz', title: 'ITC, ATCS and EOT', desc: 'Three rail radio systems, each read from real recordings. ITC, the 220 MHz Positive Train Control network, is new in v0.37.0 and decodes more than itcmon and OpenITC on the same recordings. ATCS names 362 message types and EOT reads end-of-train telemetry.' },
+  { tag: '+9', status: 'beta', band: 'packet · paging · Bluetooth · light aircraft · time', title: 'APRS, POCSAG, FLEX, Bluetooth, ADS-L, VDES, time', desc: 'More decoders on --mode. APRS out-decodes Dire Wolf on the WA8LMF test CD; paging and time stations read real recordings; Bluetooth Classic, Bluetooth 5, ADS-L and VDES are proven on generated signals so far.' },
 ];
 
 const FEATURES = [
@@ -53,7 +53,7 @@ const FEATURES = [
 ];
 
 const BENCH = [
-  { n: '132%', name: 'Iridium vs gr-iridium', desc: '758 CRC-good frames to 573 on a shared 300 s recording.', signal: 'ahead' },
+  { n: '14,333 : 14,034', name: 'Iridium vs iridium-observatory', desc: 'Distinct CRC-good frames on a 30-minute Airspy R2 recording, and ahead on three shorter ones. 758 to 573 against gr-iridium on an earlier capture.', signal: 'ahead' },
   { n: '185 : 171', name: 'ADS-B vs readsb', desc: 'Unique frames on the dump1090 test capture, at readsb’s CPU on quiet RF. Dense traffic still costs more.', signal: 'ahead' },
   { n: '38 : 37', name: 'HFDL vs dumphfdl', desc: '198 to 184 once noise is added, at about half the CPU. 19 to 18 on a second capture.', signal: 'ahead' },
   { n: '36 : 30', name: 'Inmarsat Aero vs JAERO', desc: 'Messages on JAERO’s own 600 bps recording; 372 to 366 at 10.5 kbps, and ahead at every noise level.', signal: 'ahead' },
@@ -64,6 +64,7 @@ const BENCH = [
   { n: '14 : 8', name: 'DJI DroneID vs DroneSecurity', desc: 'Bursts decoded from the two public off-air recordings.', signal: 'ahead' },
   { n: '2.7 dB', name: 'RS41 vs auto_rx', desc: 'Weaker signals decoded on the same noisy files, and ahead on eight more sonde types.', signal: 'ahead' },
   { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Equal to its model 2 in 60% of the CPU, and 87 to 80 against its default.', signal: 'ahead' },
+  { n: '15 : 10', name: 'ITC vs itcmon', desc: 'Messages from a weak off-air 220 MHz rail recording; OpenITC finds 6. Level at 102 each on a clean one, and about 6 dB ahead once noise is added.', signal: 'ahead' },
   { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, with code line controls and indications read to bits. Not yet run against ATCS Monitor.', signal: 'unproven' },
 ];
 
@@ -263,9 +264,9 @@ export default function Home() {
               </h2>
               <p className="section__lede">
                 Same recording, both decoders, counted. xng {XNG_VERSION} is ahead of acarsdec,
-                dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, AIS-catcher, auto_rx, Dire Wolf and
+                dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, AIS-catcher, auto_rx, Dire Wolf, itcmon and
                 RTLSDR-Airband. {countBy('verdict', 'unproven')} of
-                its {MODE_COUNT} modes, most of the new drone and Bluetooth ones among them, have
+                its {MODE_COUNT} modes, most of the drone and Bluetooth ones among them, have
                 no head-to-head yet, and {countBy('maturity', 'synthetic')} have only seen
                 generated signals.
               </p>

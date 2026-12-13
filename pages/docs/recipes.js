@@ -77,12 +77,36 @@ xng listen --mode dji-droneid -r 15360000 -c 2429.5M --channels 2429.5 --http 0.
 # Find analog FPV video on 5.8 GHz, sweeping bands A, B, E, F and R
 xng listen --sdr driver=hackrf -m fpv -r 20000000 -c 5800M --fpv-scan 5g8 --http 0.0.0.0:8080
 
-# Encrypted control and video links (OcuSync, ExpressLRS, ...), named by family
-xng listen --sdr driver=hackrf -m drone-link -r 20000000 -c 2440M --channels 2440 --http 0.0.0.0:8080`} />
+# Encrypted control and video links (OcuSync, ExpressLRS, ...), named by family.
+# The same pass hands Wi-Fi and Bluetooth bursts to the Remote ID decoders.
+xng listen --sdr driver=hackrf -m drone-link -r 20000000 -c 2437M --channels 2437 --http 0.0.0.0:8080`} />
+      <p>
+        Since v0.37.0 a <code>drone-link</code> session also starts a Wi-Fi beacon receiver on any Wi-Fi
+        channel that lies wholly inside the capture, and a Bluetooth advertising receiver on 2402, 2426 and
+        2480 MHz, so Remote ID and drones named by maker come out of the one pass. A 20 MS/s capture has
+        to be centred on the Wi-Fi channel (2437 MHz is channel 6); a wider one covers every channel that
+        fits. Drone detections stay on your station unless you add <code>--airframes-drones</code> to a
+        session that feeds Airframes.
+      </p>
       <p>
         To watch an analog video feed, run <code>-m analog-video</code> centred on its carrier and open{' '}
         <code>/video</code> on the dashboard. See <Link href="/docs/compare#rid-wifi">How xng compares</Link>{' '}
         for what each of these has and has not been tested on.
+      </p>
+
+      <h2>Rail: PTC on 220 MHz</h2>
+      <p>
+        New in v0.37.0: <code>--mode itc</code> reads the Interoperable Train Control radio network that
+        carries Positive Train Control in North America. One RTL-SDR holds the common channel
+        (220.1375 MHz, where bases beacon) and the six nationwide wayside channels. Wayside units repeat
+        their switch and signal status every few seconds; bases, wayside units and remotes show on the
+        dashboard’s rail tab. <code>xng scan</code> will check these channels for you.
+      </p>
+      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode itc -r 2400000 -c 220.45M \\
+    --channels 220.1125,220.1375,220.4125,220.4375,220.7125,220.7375,220.7625 --http 0.0.0.0:8080`} />
+      <p>
+        It has been checked on two real recordings, not yet on a live radio. See{' '}
+        <Link href="/docs/compare#itc">How xng compares</Link> for what is and is not proven.
       </p>
 
       <h2>Meshtastic and MeshCore nodes on a map</h2>
