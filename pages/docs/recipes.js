@@ -32,6 +32,21 @@ export default function Recipes() {
       <CodeBlock lang="bash" code={`xng listen --sdr driver=airspyhf --mode hfdl -r 768000 -c 10060.000k \\
     --channels 10027k,10060k,10063k,10081k,10084k,10087k`} />
 
+      <h2>In place of dumphfdl, for HFDL Observer</h2>
+      <p>
+        Since v0.38.0 xng can send HFDL in dumphfdl’s own format, so{' '}
+        <a href="https://codeberg.org/hfdl-observer/hfdlobserver">HFDL Observer</a>, acars_router and
+        acarshub take it unchanged. Fed IQ on standard input the way HFDL Observer feeds dumphfdl:
+      </p>
+      <CodeBlock lang="bash" code={`xng decode - --format cs16 --sample-rate 24000 --center-freq 11.3855 --mode hfdl \\
+    --channels 11.384,11.387 --station-id XX-ABCD-HFDL \\
+    --hfdl-output decoded:json:udp:address=127.0.0.1,port=5542`} />
+      <p>
+        <code>--hfdl-output</code> takes the same value as dumphfdl’s <code>--output</code>, including{' '}
+        <code>decoded:text:…</code> and file targets with <code>rotate=daily</code>. The matching options
+        are under HFDL flags in the <Link href="/docs/cli">CLI reference</Link>.
+      </p>
+
       <h2>Full-band Iridium on an Airspy R2</h2>
       <p>The wideband burst hunter wants threads — give it cores.</p>
       <CodeBlock lang="bash" code={`xng listen --sdr driver=airspy --mode iridium -r 10000000 -c 1622.000M \\

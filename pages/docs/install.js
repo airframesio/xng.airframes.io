@@ -98,6 +98,14 @@ docker run --rm -it --device /dev/bus/usb \\
     -v "$PWD/station.toml:/etc/xng/station.toml" \\
     ghcr.io/airframesio/xng:latest station /etc/xng/station.toml`}
       />
+      <p>
+        SDRplay radios work in the container since v0.40.0. SDRplay’s API is proprietary, so the image
+        does not contain it: read <a href="https://www.sdrplay.com/api/">SDRplay’s license</a>, then add{' '}
+        <code>-e XNG_SDRPLAY_LICENSE=accept</code>. The container downloads the API into{' '}
+        <code>/var/cache/xng</code>, starts its service and opens RSPs as <code>driver=sdrplay</code>.
+        Mount a named volume there (<code>-v xng-state:/var/cache/xng</code>) so it is downloaded once and
+        not on every <code>docker run --rm</code>.
+      </p>
       <Callout type="note">
         <p>
           Containers need access to your USB SDR — pass <code>--device /dev/bus/usb</code> (or the
