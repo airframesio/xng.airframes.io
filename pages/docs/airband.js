@@ -14,7 +14,7 @@ export default function Airband() {
         <code>--mode airband</code> turns a capture into voice channels. Each channel is cut into
         transmissions by a squelch. The audio goes to recordings, the browser, Icecast, UDP, and the
         Airframes ATC network, while each transmission&apos;s start and end also reach the usual
-        message outputs (console, JSONL, MQTT, ZMQ, asf-2.0).
+        message outputs (console, JSONL, MQTT, ZMQ).
       </p>
 
       <h2>Quick start</h2>
