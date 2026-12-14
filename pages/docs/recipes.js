@@ -189,9 +189,9 @@ xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15 \\
 xng decode capture.cf32 -r 2400000 -c 131.500M --channels 131.550,131.425 --json`} />
 
       <h2>Wrap an existing decoder onto the xng bus</h2>
-      <p>Keep your current decoder, but gain the shared application layer, asf-2.0, and Airframes feeding.</p>
+      <p>Keep your current decoder, but gain the shared application layer, every xng output, and Airframes feeding.</p>
       <CodeBlock lang="bash" code={`dumpvdl2 --output decoded:json:file:path=- 136975000 \\
-    | xng extern --format dumpvdl2 --asf2-grpc http://ingest:6001`} />
+    | xng extern --format dumpvdl2 --mqtt mqtt://broker:1883`} />
 
       <h2>A whole station, one process</h2>
       <p>

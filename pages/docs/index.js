@@ -44,7 +44,7 @@ export default function DocsIntro() {
   → channelizer (one capture, many channels)
   → demod  →  frame  →  application layer
   → normalized message  →  message bus
-  → outputs: Airframes · JSON · maps · Prometheus · SBS/Beast · NMEA · MQTT · gRPC/QUIC`}
+  → outputs: Airframes · JSON · maps · Prometheus · SBS/Beast · NMEA · MQTT · ZMQ`}
       />
       <p>
         Because the message model is shared, adding a mode does not mean learning a new tool — the

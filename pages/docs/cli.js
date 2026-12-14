@@ -28,7 +28,6 @@ export default function Cli() {
             <tr><td><code>airframes ingests</code></td><td>Ask the Airframes feed gateway which modes it takes, and show how each of your modes would be fed (gateway or per-port).</td></tr>
             <tr><td><code>devices</code></td><td>List available SDR devices (native Airspy + SoapySDR).</td></tr>
             <tr><td><code>iq-info</code></td><td>Inspect a recorded IQ file: duration, power, spectral peaks.</td></tr>
-            <tr><td><code>ingest</code></td><td>Run the reference asf-2.0 ingest server (gRPC and/or QUIC).</td></tr>
             <tr><td><code>extern</code></td><td>Wrap an external decoder (dumphfdl / dumpvdl2 / acarsdec) onto the xng bus.</td></tr>
             <tr><td><code>selftest</code></td><td>Built-in end-to-end pipeline sanity check.</td></tr>
           </tbody>

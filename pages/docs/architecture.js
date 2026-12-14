@@ -23,8 +23,8 @@ export default function Architecture() {
   ▼  Normalized Message
   │
   ▼  message bus ──► broadcast fan-out
-       ├─ asf-2.0 (gRPC / QUIC)      ├─ Prometheus
-       ├─ Airframes feed             ├─ SBS / Beast / NMEA / MQTT
+       ├─ Airframes feed (QUIC)      ├─ Prometheus
+       ├─ MQTT / ZMQ                 ├─ SBS / Beast / NMEA
        ├─ console / JSON / JSONL     └─ web dashboard + data API`}
       />
 
@@ -58,7 +58,6 @@ export default function Architecture() {
         <div className="deflist__row"><code>xng-dsp</code><p>Channelizer, DDC, FIR/NCO, Viterbi, Reed-Solomon, CRCs, scramblers, interleavers, sync/AGC.</p></div>
         <div className="deflist__row"><code>xng-sdr</code><p>SoapySDR + native Airspy backends + IQ-file sources, with sample-rate negotiation.</p></div>
         <div className="deflist__row"><code>xng-acars</code><p>The ACARS application layer (ARINC 618/620/622, ADS-C, CPDLC, MIAM) — ported from MIT libacars.</p></div>
-        <div className="deflist__row"><code>xng-proto</code><p>The asf-2.0 protobuf schema (prost/tonic) and conversions.</p></div>
       </div>
       <h3>Decode cores</h3>
       <p>
@@ -71,7 +70,7 @@ export default function Architecture() {
 
       <h2>Tech &amp; provenance</h2>
       <p>
-        Rust (edition 2021) on tokio, with clap (CLI), ratatui (TUI), prost + tonic (gRPC), quinn
+        Rust (edition 2021) on tokio, with clap (CLI), ratatui (TUI), quinn
         (QUIC), rustls (TLS), rustfft, and rayon. Decode cores are clean-room from public ICAO, ARINC,
         ITU-R and ETSI specs, or ported from permissively-licensed projects (libacars, JAERO,
         iridium-toolkit) with attribution; GPL projects are used as fact references only. Sourcing is
