@@ -2842,6 +2842,36 @@ html[data-theme='light'] .vs-card__cols > div:last-child h4 {
   color: var(--green);
 }
 
+.hw-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+}
+
+.hw-buy > span {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hw-buy a,
+.hw-foot a {
+  color: var(--amber-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+.hw-buy a:hover,
+.hw-foot a:hover {
+  text-decoration-color: currentColor;
+}
+
 .hw-foot {
   max-width: 78ch;
   margin-top: 1.4rem;
