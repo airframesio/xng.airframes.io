@@ -12,6 +12,7 @@ import {
   PLATFORMS,
   RADIOS,
   TIERS,
+  amazon,
   axisPos,
   coverage,
 } from '../lib/hardware';
@@ -22,6 +23,20 @@ const SOCIAL_IMAGE = `${SITE_URL}/xng-social.png`;
 const TITLE = 'Hardware — which SDRs work with xng';
 const DESCRIPTION =
   'SDR compatibility for xng: RTL-SDR, Airspy R2, Mini and HF+, SDRplay, HackRF and any SoapySDR radio. What has been tested live, what each radio tunes, and which one to pick for each signal.';
+
+// Amazon links are affiliate links: say so to browsers and search engines.
+function BuyLinks({ items, label, onBuy }) {
+  return (
+    <p className="hw-buy">
+      <span className="mono">{label}</span>
+      {items.map(([name, asin]) => (
+        <a key={asin} href={amazon(asin)} target="_blank" rel="sponsored noopener noreferrer" onClick={onBuy(name)}>
+          {name}
+        </a>
+      ))}
+    </p>
+  );
+}
 
 const pct = (p) => `${(p * 100).toFixed(2)}%`;
 
@@ -253,6 +268,7 @@ export default function Hardware() {
                       <span className="mono">Know</span> {r.caveat}
                     </p>
                   )}
+                  {r.buy && <BuyLinks items={r.buy} label="Buy on Amazon" onBuy={(n) => track('hardware_buy', n, 'outbound_link')} />}
                 </article>
               ))}
             </div>
@@ -261,6 +277,16 @@ export default function Hardware() {
               Tuning ranges for the RTL-SDR, SDRplay and HackRF are the makers&rsquo; published
               figures. xng reaches those radios through SoapySDR and does not check them. The
               Airspy ranges are the ones xng&rsquo;s native backends enforce.
+            </p>
+            <p className="hw-foot" id="affiliate" data-reveal>
+              Amazon links on this page are affiliate links: Airframes earns a small commission
+              on qualifying purchases at no cost to you, and it helps pay for the servers. They
+              are the same products the{' '}
+              <a href="https://docs.airframes.io/docs/hardware" target="_blank" rel="noopener noreferrer">Airframes hardware guide</a>{' '}
+              recommends. Airspy and SDRplay radios are not sold on Amazon by their makers, so
+              buy those from{' '}
+              <a href="https://airspy.com/purchase/" target="_blank" rel="noopener noreferrer">Airspy&rsquo;s</a> and{' '}
+              <a href="https://www.sdrplay.com/distributors/" target="_blank" rel="noopener noreferrer">SDRplay&rsquo;s</a> own dealers.
             </p>
           </div>
         </section>
@@ -307,7 +333,10 @@ export default function Hardware() {
                           </td>
                         );
                       })}
-                      <td className="hw-matrix__pick">{b.pick}</td>
+                      <td className="hw-matrix__pick">
+                        {b.pick}
+                        {b.gear && <BuyLinks items={b.gear} label="Gear on Amazon" onBuy={(n) => track('hardware_buy', n, 'outbound_link')} />}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
