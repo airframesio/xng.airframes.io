@@ -20,7 +20,7 @@ export default function InputsOutputs() {
             <tr><td>Airspy R2 / Mini</td><td><code>driver=airspy</code></td><td>Native libairspy backend (<code>--features airspy</code>). 24 MHz–1.75 GHz. <code>serial=</code> selects a unit, <code>bias=1</code> powers an LNA.</td></tr>
             <tr><td>Airspy HF+ / Discovery</td><td><code>driver=airspyhf</code></td><td>Native libairspyhf (<code>--features airspyhf</code>). The classic HFDL receiver.</td></tr>
             <tr><td>SDRplay RSP</td><td><code>driver=sdrplay</code></td><td>Via SoapySDR and SDRplay’s own API. Gain is AGC, or <code>gain.IFGR</code> and <code>gain.RFGR</code> in the device string.</td></tr>
-            <tr><td>HackRF One / Pro</td><td><code>driver=hackrf</code></td><td>Via SoapySDR. No AGC, so xng sets its three gains per mode and runs it at 8 MS/s or more.</td></tr>
+            <tr><td>HackRF One / Pro</td><td><code>driver=hackrf</code></td><td>Via SoapySDR. No AGC, so xng sets its three gains per mode and, when it picks the rate itself, uses 8 MS/s or more.</td></tr>
             <tr><td>LimeSDR, USRP, BladeRF…</td><td>SoapySDR module</td><td>Anything with a SoapySDR driver works.</td></tr>
             <tr><td>IQ files</td><td><code>xng decode &lt;file&gt;</code></td><td><code>cf32</code> / <code>cs16</code> / <code>cs8</code> / <code>cu8</code>, guessed from the extension. No hardware needed.</td></tr>
             <tr><td>Receiver audio</td><td><code>xng decode &lt;file&gt;.wav</code></td><td>A mono WAV from a scanner or <code>rtl_fm</code> (or <code>-f audio</code>), for the modes carried on FM audio: POCSAG, FLEX, EOT, APRS.</td></tr>
@@ -61,7 +61,7 @@ export default function InputsOutputs() {
             <tr><td><em>(default)</em></td><td>Human-readable console one-liners</td></tr>
             <tr><td><code>--json</code> / <code>--jsonl &lt;file&gt;</code></td><td>Raw JSON to stdout / one normalized message per line to a file</td></tr>
             <tr><td><code>--udp host:5550</code></td><td>JSON datagrams (repeatable): acarsdec-compatible for ACARS, dumphfdl-compatible for HFDL</td></tr>
-            <tr><td><code>--hfdl-output udp://host:5542</code></td><td>HFDL exactly as dumphfdl sends it, for HFDL Observer, acars_router and acarshub. Takes dumphfdl’s own <code>--output</code> value too (UDP, TCP, file with rotation, JSON or text)</td></tr>
+            <tr><td><code>--hfdl-output udp://host:5542</code></td><td>HFDL in dumphfdl’s own format, for HFDL Observer, acars_router and acarshub. Takes dumphfdl’s own <code>--output</code> value too (UDP, TCP, file with rotation, JSON or text)</td></tr>
             <tr><td><code>--statsd host:8125</code></td><td>dumphfdl’s per-channel HFDL counters over statsd</td></tr>
             <tr><td><code>--feed-airframes --station-id &lt;id&gt;</code></td><td>Feed to <code>feed.airframes.io</code></td></tr>
             <tr><td><code>--metrics 0.0.0.0:9090</code></td><td>Prometheus metrics</td></tr>

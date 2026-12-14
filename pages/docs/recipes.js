@@ -34,7 +34,7 @@ export default function Recipes() {
 
       <h2>In place of dumphfdl, for HFDL Observer</h2>
       <p>
-        Since v0.38.0 xng can send HFDL exactly as dumphfdl does, so{' '}
+        Since v0.38.0 xng can send HFDL in dumphfdl’s own format, so{' '}
         <a href="https://codeberg.org/hfdl-observer/hfdlobserver">HFDL Observer</a>, acars_router and
         acarshub take it unchanged. Fed IQ on standard input the way HFDL Observer feeds dumphfdl:
       </p>
