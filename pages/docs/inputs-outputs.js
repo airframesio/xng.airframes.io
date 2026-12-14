@@ -69,7 +69,6 @@ export default function InputsOutputs() {
             <tr><td><code>--beast 0.0.0.0:30005</code></td><td>Beast binary TCP (carries the 12 MHz MLAT clock)</td></tr>
             <tr><td><code>--nmea-tcp</code> / <code>--nmea-udp</code></td><td>NMEA AIVDM server / push (AIS)</td></tr>
             <tr><td><code>--mqtt mqtt://…</code></td><td>JSON to <code>&lt;prefix&gt;/&lt;mode&gt;</code> on an MQTT broker</td></tr>
-            <tr><td><code>--asf2-grpc</code> / <code>--asf2-quic</code></td><td>asf-2.0 multiplexed feeding over gRPC / QUIC</td></tr>
             <tr><td><code>--gsmtap [addr]</code></td><td>Iridium GSM frames to Wireshark via GSMTAP</td></tr>
             <tr><td><code>--http 0.0.0.0:8080</code></td><td>Live web dashboard + data API + geo export (plus the <code>/airband</code> listening page and the <code>/video</code> live analog video page)</td></tr>
             <tr><td><code>--record-dir</code> · <code>--icecast</code> · <code>--audio-udp</code></td><td>Airband audio: recordings (WAV/Opus), Icecast streams, PCM over UDP</td></tr>
@@ -106,19 +105,21 @@ export default function InputsOutputs() {
         <div className="deflist__row"><code>/api/state</code><p>Cross-mode distress surface — ADS-B 7500/7600/7700, AIS SART/MOB/EPIRB, STD-C/DSC distress, SARSAT 406.</p></div>
       </div>
 
-      <h2>asf-2.0: one connection, every channel</h2>
+      <h2>Airframes feeding: one connection, every feed</h2>
       <p>
-        Airframes Standard Format v2 is xng’s multiplexed feeding protocol. A single protobuf
-        <code>Envelope</code> schema carries every channel, SDR, and mode over one gRPC or QUIC
-        connection — with reconnect and backpressure handling, nanosecond timestamps, signal-quality
-        metadata, and the <strong>raw payload always preserved</strong> for server-side re-decode.
+        <code>--feed-airframes</code> opens one QUIC connection to the Airframes feed gateway and
+        sends every feed as its own stream, each in the format its Airframes ingest reads. When UDP is
+        blocked it falls back to TLS over TCP, and while the gateway is unreachable each mode goes to
+        its own per-port ingest, so nothing is lost. <code>--airframes-transport</code> picks the path
+        (<code>quic</code>, <code>quic-only</code>, <code>tls</code> or <code>ports</code>).
       </p>
-      <CodeBlock lang="bash" code={`# feed a remote ingest server over gRPC
-xng listen --sdr driver=rtlsdr --mode acars --asf2-grpc http://ingest:6001
-
-# run the reference ingest server
-xng ingest --grpc 0.0.0.0:6001 --quic 0.0.0.0:6011`} />
-      <p>See <Link href="/docs/architecture">Architecture</Link> for how the pipeline produces these envelopes.</p>
+      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode acars --feed-airframes --station-id XX-KSEA-ACARS1`} />
+      <p>
+        The earlier asf-2.0 protobuf feed (<code>--asf2-grpc</code>, <code>--asf2-quic</code>,
+        <code>xng ingest</code>) has been removed. The old flags are still accepted and print a notice.
+        To collect several stations on your own machine, point their <code>--mqtt</code>,
+        <code>--zmq</code> or <code>--udp</code> output at it.
+      </p>
     </DocsLayout>
   );
 }

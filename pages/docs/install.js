@@ -115,14 +115,14 @@ docker run --rm -it --device /dev/bus/usb \\
       </Callout>
 
       <h2>Build from source</h2>
-      <p>You need a Rust toolchain, the protobuf compiler, and the SoapySDR development headers.</p>
+      <p>You need a Rust toolchain, cmake, and the SoapySDR development headers.</p>
       <CodeBlock
         lang="bash"
         code={`# Debian / Ubuntu build deps
-sudo apt install protobuf-compiler libsoapysdr-dev soapysdr-module-all
+sudo apt install cmake libsoapysdr-dev soapysdr-module-all
 
 # macOS build deps
-brew install protobuf soapysdr
+brew install cmake soapysdr
 
 git clone https://github.com/airframesio/xng
 cd xng
