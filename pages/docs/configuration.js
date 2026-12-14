@@ -164,6 +164,26 @@ station-id = "XX-KSEA"
 transport = "quic"         # or "quic-only" / "tls" to pin one transport`}
       />
 
+      <p>
+        Since v0.38.0 a feed is opened on the gateway as soon as its session is reading its radio, before
+        anything is decoded, so Airframes can tell a feed that is connected and quiet from one that is not
+        running. Every 30 seconds each feed also reports how its receiver is doing: running, overflowing,
+        in error or stopped, with the noise floor and strongest signal, which is what separates a deaf
+        receiver (no antenna, wrong gain) from a quiet frequency. xng’s own view of the connection is at{' '}
+        <code>/api/airframes</code> on the dashboard port.
+      </p>
+
+      <h2>dumphfdl-compatible HFDL output</h2>
+      <p>
+        New in 0.38.0, for HFDL Observer, acars_router and acarshub. The options match the{' '}
+        <code>--hfdl-…</code> flags in the <Link href="/docs/cli">CLI reference</Link>.
+      </p>
+      <CodeBlock
+        lang="toml"
+        code={`[outputs]
+hfdl-output = ["udp://127.0.0.1:5542"]`}
+      />
+
       <h2>[[session]]</h2>
       <p>Repeat one block per decode job. A session reads from an SDR <em>or</em> a recorded file.</p>
       <div className="deflist">

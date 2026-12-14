@@ -49,7 +49,7 @@ export default function Cli() {
         <div className="deflist__row"><code>--channels</code><p>Comma-separated channel list, suffix-aware (e.g. <code>131.550,131.725</code>).</p></div>
         <div className="deflist__row"><code>--receiver-pos lat,lon</code><p>Required for ADS-B surface positions and AIS/APRS own-ship correlation.</p></div>
         <div className="deflist__row"><code>--demod-effort max|live</code><p><code>live</code> keeps every mode real-time on Pi-class hardware; <code>max</code> squeezes out the last few frames.</p></div>
-        <div className="deflist__row"><code>--sdr "driver=…"</code> · <code>-g, --gain</code><p>Device string and front-end gain in dB (AGC if omitted).</p></div>
+        <div className="deflist__row"><code>--sdr "driver=…"</code> · <code>-g, --gain</code><p>Device string and front-end gain in dB (AGC if omitted). For SoapySDR radios the device string also takes <code>bias=1</code> (bias tee), <code>bandwidth=8M</code> (analog filter), <code>antenna=</code>, <code>ppm=</code>, <code>offset=</code>, <code>gain.NAME=</code> for one gain stage (HackRF <code>gain.LNA</code>, SDRplay <code>gain.IFGR</code>) and <code>set.KEY=</code> for a device setting.</p></div>
       </div>
 
       <h2>Output &amp; filtering flags</h2>
@@ -60,6 +60,14 @@ export default function Cli() {
         <div className="deflist__row"><code>--aircraft-db &lt;csv&gt;</code><p>tar1090 / Mictronics database for registration and type tagging. Also maps an ACARS registration back to its ICAO address, so ACARS positions can go out on SBS.</p></div>
         <div className="deflist__row"><code>--airframes-transport quic</code><p>Send every Airframes feed the gateway takes over one connection to the feed gateway (<code>feed.airframes.io:5580</code>); the rest keep their per-port ingest. See <Link href="/docs/configuration">Configuration</Link>.</p></div>
         <div className="deflist__row"><code>--iridium-satmap</code><p>SGP4 satellite labeling for Iridium (fetches Iridium-NEXT TLEs from Celestrak, or give a TLE file). Also turns on receiver location from ring-alert Doppler; set <code>XNG_IRIDIUM_LOCATE=off</code> to skip it.</p></div>
+      </div>
+
+      <h2>HFDL flags</h2>
+      <div className="deflist">
+        <div className="deflist__row"><code>--hfdl-output &lt;target&gt;</code><p>Send every HFDL message as dumphfdl does, so software built around dumphfdl can take xng. The target is dumphfdl’s own <code>--output</code> value (<code>decoded:json:udp:address=127.0.0.1,port=5542</code>, also <code>tcp</code>, <code>file:path=…</code> with <code>rotate=daily</code>, and <code>decoded:text:…</code>) or a short form such as <code>udp://127.0.0.1:5542</code>. Repeatable.</p></div>
+        <div className="deflist__row"><code>--hfdl-mpdus</code> · <code>--hfdl-corrupted-pdus</code> · <code>--hfdl-raw-frames</code><p>Extra records in that output, as dumphfdl’s <code>--output-mpdus</code>, <code>--output-corrupted-pdus</code> and <code>--raw-frames</code>. <code>--hfdl-utc</code> and <code>--hfdl-milliseconds</code> set the text timestamps.</p></div>
+        <div className="deflist__row"><code>--hfdl-system-table &lt;file&gt;</code> · <code>--hfdl-system-table-save &lt;file&gt;</code><p>Load and save the ground station table in dumphfdl’s file format. A newer table heard over the air replaces it and is saved.</p></div>
+        <div className="deflist__row"><code>--statsd host:8125</code> · <code>--statsd-prefix</code><p>dumphfdl’s per-channel counters over statsd, under <code>xng.hfdl.&lt;station&gt;</code> unless you change the prefix.</p></div>
       </div>
 
       <h2>Drone flags</h2>

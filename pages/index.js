@@ -25,7 +25,7 @@ const STATS = [
 const MODES = [
   { tag: 'ACARS', status: 'live', band: '118–137 MHz · VHF', title: 'VHF ACARS', desc: 'ARINC 618 with the deepest application layer around: ADS-C, every CPDLC element as text, D-ATIS and clearances, OOOI, positions, weather, loadsheets, gates, maintenance reports. Matches acarsdec on a clean capture and doubles it in noise.' },
   { tag: 'VDL2', status: 'live', band: '136.6–137 MHz · D8PSK', title: 'VDL Mode 2', desc: 'ACARS over AVLC and the full ATN stack: protected CPDLC, CM logons and ADS-C v2. Out-decodes dumpvdl2 frame for frame.' },
-  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. More frames than dumphfdl at half its CPU.' },
+  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. More frames than dumphfdl at half its CPU, and a drop-in for it: dumphfdl’s own output for HFDL Observer and acarshub.' },
   { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. Ahead of JAERO on its own recordings. C-band bursts too (aero-c).' },
   { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'SafetyNET and FleetNET maritime safety text, with the broadcast area decoded to coordinates.' },
   { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. Runs live on the whole band, with more frames than iridium-observatory and gr-iridium on shared recordings.' },
@@ -39,7 +39,7 @@ const MODES = [
   { tag: 'NAVAIDS', status: 'live', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring, checked on real stations. On generated signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
   { tag: 'DISTRESS', status: 'live', band: '406 MHz · VHF ch. 70 · 518 kHz', title: 'SARSAT, DSC and NAVTEX', desc: 'First- and second-generation 406 MHz beacons, DSC distress calls on channel 70 and MF/HF, and NAVTEX safety broadcasts. Proven on real recordings, except MF/HF DSC, which has only been checked on generated signals.' },
   { tag: 'MESH', status: 'beta', band: '863–928 MHz · LoRa', title: 'Meshtastic, MeshCore and FANET', desc: 'A native LoRa receiver for both mesh networks and for FANET paraglider and UAV trackers: text, positions, node info, weather and telemetry.' },
-  { tag: 'RAIL', status: 'live', band: '220 MHz · 450 MHz · 900 MHz', title: 'ITC, ATCS and EOT', desc: 'Three rail radio systems, each read from real recordings. ITC, the 220 MHz Positive Train Control network, is new in v0.37.0 and decodes more than itcmon and OpenITC on the same recordings. ATCS names 362 message types and EOT reads end-of-train telemetry.' },
+  { tag: 'RAIL', status: 'live', band: '220 MHz · 450 MHz · 900 MHz', title: 'ITC, ATCS and EOT', desc: 'Three rail radio systems, each read from real recordings. ITC, the 220 MHz Positive Train Control network, is new in v0.37.0 and decodes more than itcmon and OpenITC on the same recordings. ATCS names 362 message types, from base stations and waysides alike, and EOT reads end-of-train telemetry.' },
   { tag: '+9', status: 'beta', band: 'packet · paging · Bluetooth · light aircraft · time', title: 'APRS, POCSAG, FLEX, Bluetooth, ADS-L, VDES, time', desc: 'More decoders on --mode. APRS out-decodes Dire Wolf on the WA8LMF test CD; paging and time stations read real recordings; Bluetooth Classic, Bluetooth 5, ADS-L and VDES are proven on generated signals so far.' },
 ];
 
@@ -47,7 +47,7 @@ const FEATURES = [
   { n: '01', name: 'One capture, many channels', desc: 'A single RTL-SDR can watch a dozen ACARS channels at once. Modes that share a band share the capture — no more one-dongle-per-decoder.', signal: 'polyphase channelizer' },
   { n: '02', name: 'One message model', desc: 'Every mode emits the same normalized message, so every output — console, JSON, Airframes, Prometheus, maps — works identically for all of them.', signal: 'xng-types' },
   { n: '03', name: 'Shared application layer', desc: 'ADS-C positions and CPDLC render as readable text whether the ACARS arrived over VHF, VDL2, HFDL, Aero, or Iridium SBD.', signal: 'ARINC 622 · CPDLC' },
-  { n: '04', name: 'Feeds Airframes natively', desc: 'Per-decoder feeding with auto-suffixed station IDs, plus acarsdec/dumpvdl2-compatible output so your existing pipeline just works.', signal: '--feed-airframes' },
+  { n: '04', name: 'Feeds Airframes natively', desc: 'Per-decoder feeding with auto-suffixed station IDs, plus acarsdec, dumpvdl2 and dumphfdl-compatible output so your existing pipeline just works. Feeds report receiver health, so connected-but-quiet is told apart from deaf.', signal: '--feed-airframes' },
   { n: '05', name: 'Live maps, built in', desc: 'Run --http for a dark dashboard of aircraft, vessels and drones merged across modes, live analog drone video, and a drop-in tar1090 / AIS-catcher data API.', signal: '--http :8080' },
   { n: '06', name: 'Find signals for you', desc: 'Not sure what is receivable? xng scan and xng survey sweep the bands and print a ready-to-paste config. The TUI runs zero-config.', signal: 'scan · survey · tui' },
 ];
@@ -65,7 +65,7 @@ const BENCH = [
   { n: '2.7 dB', name: 'RS41 vs auto_rx', desc: 'Weaker signals decoded on the same noisy files, and ahead on eight more sonde types.', signal: 'ahead' },
   { n: '87 : 87', name: 'AIS vs AIS-catcher', desc: 'Equal to its model 2 in 60% of the CPU, and 87 to 80 against its default.', signal: 'ahead' },
   { n: '15 : 10', name: 'ITC vs itcmon', desc: 'Messages from a weak off-air 220 MHz rail recording; OpenITC finds 6. Level at 102 each on a clean one, and about 6 dB ahead once noise is added.', signal: 'ahead' },
-  { n: '6 of 6', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, with code line controls and indications read to bits. Not yet run against ATCS Monitor.', signal: 'unproven' },
+  { n: '30 of 30', name: 'ATCS vs ATCS Monitor', desc: 'Every real frame decodes, base station traffic included, with code line controls and indications read to bits. Not yet run against ATCS Monitor.', signal: 'unproven' },
 ];
 
 const STEPS = [
