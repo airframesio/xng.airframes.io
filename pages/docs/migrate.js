@@ -91,7 +91,7 @@ export default function Migrate() {
       <h2 id="vdl2">Keep ACARS Hub or acars_router</h2>
       <p>For ACARS, add <code>--udp 127.0.0.1:15550</code> if that is your router’s ACARS JSON input.
         For VDL2, generic <code>--udp</code> omits the full dumpvdl2 envelope. Use a dedicated VDL2 route.
-        This complete file sends only to a local dumpvdl2 JSON listener. Substitute your station ID and listener port.</p>
+        This complete file routes VDL2 packets to a local dumpvdl2 JSON listener. Substitute your station ID and listener port.</p>
       <CodeBlock lang="toml" title="station.toml" code={`station-id = "MY-VDL2"
 
 [outputs.airframes]
@@ -107,7 +107,9 @@ mode = "vdl2"
 sample-rate = 2400000
 center = "136.8M"
 channels = ["136.650M", "136.975M"]`} />
-      <CodeBlock code="xng station station.toml" />
+      <p>Signed-in stations can still synchronize their names with Airframes. This Linux or macOS command
+        turns off that synchronization for one test.</p>
+      <CodeBlock code="XNG_STATION_SYNC=off xng station station.toml" />
       <p>Check for <code>vdl2.station</code> at the receiver. In Docker, use the receiver’s reachable service name on the
         shared network. Loopback points back into the current container. If the router does not forward to Airframes,
         add <code>"udp://feed.airframes.io:5552"</code> to the same list. Port 5555 on Airframes expects vdlm2dec.</p>

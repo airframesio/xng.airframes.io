@@ -25,6 +25,7 @@ test('dumpvdl2 handles Hz, mixed explicit units, serials, correction and multipl
 
 test('no implicit public target when only local router configured', () => {
   const { code } = convert(samples.dumpvdl2, true);
+  assert.match(convert(samples.dumpvdl2, true).notes.join(' '), /XNG_STATION_SYNC=off/);
   assert.match(code, /transport = "ports"/);
   assert.doesNotMatch(code, /feed\.airframes|--feed-airframes/);
   assert.match(convert('dumpvdl2 --rtlsdr 0').code, /--channels 136.975M/);
@@ -88,4 +89,14 @@ test('distinguish public feed protocols and retain the local AIS chart output', 
   assert.match(convert(raw, true).notes.join(' '), /station ID/);
   assert.throws(() => convert(raw.replace('5597', '5599')), /protocol/);
   assert.throws(() => convert(samples.dumpvdl2.replace('127.0.0.1,port=15555','feed.airframes.io,port=5553')), /protocol/);
+});
+
+test('explicit frequency units select the same channel regardless of case and scale', () => {
+  const cmd = 'dumpvdl2 --rtlsdr 0 ';
+  const expected = convert(cmd + '136975000').code;
+  for (const freq of ['136975000Hz', '136975000HZ', '136975kHz', '136.975MHz', '0.136975GHz']) {
+    assert.equal(convert(cmd + freq).code, expected, freq);
+  }
+  assert.equal(convert(samples['Observer IQ'].replace('11385.5', '11385500Hz')).code,
+    convert(samples['Observer IQ']).code);
 });
