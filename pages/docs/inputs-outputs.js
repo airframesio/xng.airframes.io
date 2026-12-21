@@ -20,7 +20,7 @@ export default function InputsOutputs() {
             <tr><td>Airspy R2 / Mini</td><td><code>driver=airspy</code></td><td>Native libairspy backend (<code>--features airspy</code>). 24 MHz–1.75 GHz. <code>serial=</code> selects a unit, <code>bias=1</code> powers an LNA.</td></tr>
             <tr><td>Airspy HF+ / Discovery</td><td><code>driver=airspyhf</code></td><td>Native libairspyhf (<code>--features airspyhf</code>). The classic HFDL receiver.</td></tr>
             <tr><td>SDRplay RSP</td><td><code>driver=sdrplay</code></td><td>Via SoapySDR and SDRplay’s own API. Gain is AGC, or <code>gain.IFGR</code> and <code>gain.RFGR</code> in the device string.</td></tr>
-            <tr><td>HackRF One / Pro</td><td><code>driver=hackrf</code></td><td>Via SoapySDR. No AGC, so xng sets its three gains per mode and, when it picks the rate itself, uses 8 MS/s or more.</td></tr>
+            <tr><td>HackRF One / Pro</td><td><code>driver=hackrf</code></td><td>Via SoapySDR or a source build with <code>--features hackrf</code>. No AGC, so xng sets its three gains per mode and, when it picks the rate itself, uses 8 MS/s or more.</td></tr>
             <tr><td>LimeSDR, USRP, BladeRF…</td><td>SoapySDR module</td><td>Anything with a SoapySDR driver works.</td></tr>
             <tr><td>IQ files</td><td><code>xng decode &lt;file&gt;</code></td><td><code>cf32</code> / <code>cs16</code> / <code>cs8</code> / <code>cu8</code>, guessed from the extension. No hardware needed.</td></tr>
             <tr><td>Receiver audio</td><td><code>xng decode &lt;file&gt;.wav</code></td><td>A mono WAV from a scanner or <code>rtl_fm</code> (or <code>-f audio</code>), for the modes carried on FM audio: POCSAG, FLEX, EOT, APRS.</td></tr>
@@ -32,7 +32,9 @@ export default function InputsOutputs() {
       </div>
       <Callout type="note">
         <p>
-          <code>--gain</code> is always in dB; omit it for hardware AGC. With a native backend compiled
+          Use <code>--gain</code> in dB or leave it out for automatic gain where supported.
+          Native Airspy R2 and Mini accept <code>driver=airspy,linearity=12</code>, <code>sensitivity=12</code>
+          or individual <code>lna</code>, <code>mixer</code> and <code>vga</code> stages. These override <code>--gain</code>. With a native backend compiled
           in, the driver name auto-routes to it — add <code>backend=soapy</code> to force the SoapySDR
           path instead.
         </p>
@@ -87,13 +89,15 @@ export default function InputsOutputs() {
         </p>
       </Callout>
 
+      <p>For full dumpvdl2 JSON use <Link href="/docs/migrate#vdl2">VDL2 station targets</Link>.
+        For HFDL use <Link href="/docs/hfdl-observer">Observer’s JSON listener</Link>.</p>
       <h2>The web dashboard</h2>
       <p>
         <code>--http</code> serves a dark, live map and a tabbed entity table — aircraft (Mode S / UAT
         / HFDL / ACARS merged by ICAO), ships (AIS), drones with their operators, Bluetooth devices,
         beacons, trains, pagers, and satellites — plus a streaming message panel with per-mode filter chips, position trails, and Iridium beam overlays.
       </p>
-      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode adsb --channels 1090 \\
+      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode adsb -r 2400000 -c 1090M --channels 1090 \\
     --receiver-pos 47.62,-122.35 --http 0.0.0.0:8080
 # then open http://localhost:8080`} />
       <p>It also exposes drop-in data APIs and exports:</p>
@@ -109,14 +113,13 @@ export default function InputsOutputs() {
       <p>
         <code>--feed-airframes</code> opens one QUIC connection to the Airframes feed gateway and
         sends every feed as its own stream, each in the format its Airframes ingest reads. When UDP is
-        blocked it falls back to TLS over TCP, and while the gateway is unreachable each mode goes to
-        its own per-port ingest, so nothing is lost. <code>--airframes-transport</code> picks the path
+        blocked it falls back to TLS over TCP, and while the gateway is unreachable only modes with a direct port can fall back. Gateway-only traffic is not queued. <code>--airframes-transport</code> picks the path
         (<code>quic</code>, <code>quic-only</code>, <code>tls</code> or <code>ports</code>).
       </p>
-      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode acars --feed-airframes --station-id XX-KSEA-ACARS1`} />
+      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode acars -r 2400000 -c 131.5M --channels 131.55M --feed-airframes --station-id XX-KSEA-ACARS1`} />
       <p>
         The earlier asf-2.0 protobuf feed (<code>--asf2-grpc</code>, <code>--asf2-quic</code>,
-        <code>xng ingest</code>) has been removed. The old flags are still accepted and print a notice.
+        <code>xng ingest</code>) has been removed. Remove those options from older setups.
         To collect several stations on your own machine, point their <code>--mqtt</code>,
         <code>--zmq</code> or <code>--udp</code> output at it.
       </p>

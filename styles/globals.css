@@ -1137,6 +1137,7 @@ html[data-theme='light'] .console {
 }
 
 .workflow__steps code {
+  overflow-wrap: anywhere;
   font-family: var(--font-mono), monospace;
   font-size: 0.84em;
   color: var(--code-inline);
@@ -3078,3 +3079,38 @@ html[data-theme='light'] .vs-card__cols > div:last-child h4 {
     color: var(--amber);
   }
 }
+
+/* Task picker and decoder migration */
+.task-picker { min-width: 0; }
+.task-picker h3 { margin: 24px 0 10px; font-size: 1.45rem; color: var(--cream); }
+.task-picker p { color: var(--cream-dim); line-height: 1.55; }
+.task-picker .code { margin: 16px 0; }
+.task-links, .converter__choices, .converter__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.converter__choices button, .converter__bar button, .prose .task-links a {
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 8px 13px; color: var(--cream); background: var(--panel);
+  font: 600 0.94rem/1.4 var(--font-sans), sans-serif; cursor: pointer;
+  text-decoration: none;
+}
+.converter__choices button:hover, .converter__bar button:hover, .prose .task-links a:hover,
+.converter__choices button[aria-pressed="true"] {
+  color: var(--amber-bright); border-color: var(--amber); background: var(--wash);
+}
+.converter { border-top: 1px solid var(--line); padding-top: 20px; overflow-wrap: anywhere; }
+.converter > * + * { margin-top: 14px; }
+.converter label { display: block; }
+.converter textarea {
+  box-sizing: border-box; width: 100%; display: block; resize: vertical; min-height: 7rem;
+  border: 1px solid var(--line-strong); background: var(--code-bg); color: var(--code-text);
+  border-radius: var(--radius); padding: 14px; font: 1rem/1.5 var(--font-mono), monospace;
+}
+.converter textarea:focus { outline: 2px solid var(--amber); }
+.converter__bar { font-size: 0.92rem; line-height: 1.5; color: var(--cream-dim); }
+.converter__bar span { flex: 1 1 190px; }
+.converter [role="status"] { color: var(--amber-bright); font-weight: 600; }
+.converter .converter__toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.converter input { flex: none; width: 18px; height: 18px; accent-color: var(--amber); }
+.task-picker pre, .converter pre, .task pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.task > * + * { margin-top: 16px; }

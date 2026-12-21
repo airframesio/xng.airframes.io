@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { examples } from '../../lib/examples';
 import DocsLayout from '../../components/DocsLayout';
 import CodeBlock from '../../components/CodeBlock';
 import Callout from '../../components/Callout';
@@ -40,7 +41,7 @@ export default function HfdlObserver() {
     <DocsLayout
       slug="hfdl-observer"
       title="xng for HFDL Observer users"
-      lede="HFDL Observer runs dumphfdl for each receiver and listens to its JSON over UDP. xng can take dumphfdl's place: it sends the same JSON to the same listener, and every dumphfdl option Observer uses has an xng equivalent."
+      lede="Keep Observer’s heat map by sending dumphfdl-compatible JSON over UDP. Choose which program controls tuning before you change anything."
     >
       <Callout type="note">
         <p>
@@ -49,6 +50,29 @@ export default function HfdlObserver() {
         </p>
       </Callout>
 
+      <h2 id="listener">Use Observer as a display</h2>
+      <ol>
+        <li>Save your Observer settings. For a receiver run by xng, leave it out of Observer’s local receivers.
+          Keep Observer running. Its <a href="https://codeberg.org/hfdl-observer/hfdlobserver/src/branch/main/docs/configuration/observer.md">listener settings</a> determine the address and UDP port.</li>
+        <li>For a same-host test, merge these keys into the existing <code>observer</code> section. Here 5542 is an example.
+          If you already have a listener, change the xng target to match it instead.</li>
+      </ol>
+      <CodeBlock lang="yaml" code={`observer:
+  hfdl_listener:
+    address: "127.0.0.1"
+    port: 5542`} />
+      <p>Start Observer first. On an Airspy HF+ with an HF antenna, try this group of channels, or substitute an active group near you.</p>
+      <CodeBlock code={examples.find(item => item.id === 'hfdl').code} />
+      <p>Match a fresh frequency and time from xng to the heat map. Empty map with traffic in xng?
+        Check that the target reaches the listener. In separate containers, use the Observer service name on a shared network
+        and bind the listener to an interface reachable from that network. Loopback works only inside one network namespace.</p>
+      <p>Repeat <code>--hfdl-output</code> for a second listener such as acars_router. If it forwards to Airframes,
+        leave off <code>--feed-airframes</code>. Use one writer per log or system table.</p>
+
+      <h2 id="retuning">Keep automatic retuning</h2>
+      <p>Keep Observer’s managed dumphfdl process if you rely on it to retune that receiver.
+        A <Link href="/docs/migrate#converter">converted command</Link> captures one tuning plan.
+        It cannot follow Observer’s later channel changes by itself. To revert, stop xng and restore the original receiver settings.</p>
       <h2>What works today</h2>
       <ul>
         <li>
@@ -89,7 +113,8 @@ export default function HfdlObserver() {
   --output decoded:json:file:path=/var/log/hfdl/rx1.log,rotate=daily \\
   11384 11387`}
       />
-      <p>The xng command that does the same:</p>
+      <p>Use this translation only with a live IQ pipe, writable log paths and your own station ID.
+        Omit the Airframes flag for a replay or if a router already feeds it.</p>
       <CodeBlock
         lang="bash"
         code={`xng decode - --mode hfdl --sample-rate 24000 --format cs16 \\
@@ -137,7 +162,7 @@ xng listen --mode hfdl --sample-rate 384000 --center-freq 8885k \\
       </div>
       <p>
         Frequencies are the usual trap: dumphfdl reads bare numbers as kHz, and xng reads them as
-        MHz unless you add <code>k</code> or <code>M</code>.
+        MHz below 10000 and Hz otherwise. Always add <code>k</code> to a dumphfdl frequency.
       </p>
 
       <h2>What is different in the JSON</h2>

@@ -18,6 +18,9 @@ export default function Quickstart() {
         </p>
       </Callout>
 
+      <p>Have a specific job in mind? <Link href="/docs/examples">Pick a common task</Link> or
+        <Link href="/docs/migrate"> convert an existing decoder command</Link>. Run one radio command at a time.
+        Press Ctrl-C to release the receiver before continuing.</p>
       <h2>1 · Confirm your setup</h2>
       <p>List the radios xng can see, then run the built-in pipeline self-check:</p>
       <CodeBlock
@@ -88,7 +91,7 @@ xng selftest     # end-to-end sanity check of the decode pipeline`}
 
       <h2>5 · Feed Airframes</h2>
       <p>
-        Add your station ID and a feed flag, and your decodes contribute to the open network:
+        Replace XX-KSEA-1 with your own station ID. Run this only for live messages that you are not already forwarding.
       </p>
       <CodeBlock
         lang="bash"
@@ -107,10 +110,10 @@ xng selftest     # end-to-end sanity check of the decode pipeline`}
       </Callout>
 
       <h2>Try it with no hardware</h2>
-      <p>Have a recorded IQ file? Inspect it, then decode it — no radio required:</p>
+      <p>Try a <Link href="/docs/examples#recording">sample HFDL recording with a known result</Link>. For your own ACARS IQ recording, substitute the center and sample rate used to record it.</p>
       <CodeBlock
         lang="bash"
-        code={`xng iq-info capture.cf32 -r 2000000 -c 131500000
+        code={`xng iq-info capture.cf32 -r 2400000 -c 131500000
 xng decode capture.cf32 -r 2400000 -c 131.500M --channels 131.550,131.425`}
       />
     </DocsLayout>

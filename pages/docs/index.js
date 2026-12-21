@@ -11,8 +11,23 @@ export default function DocsIntro() {
     <DocsLayout
       slug=""
       title="xng documentation"
-      lede="xng is one native SDR decoder for the whole aviation and maritime radio stack — a single Rust binary that decodes ACARS, VDL2, HFDL, satcom, Iridium, AIS, ADS-B and more, and feeds it all to Airframes."
+      lede="xng is one native SDR decoder for the whole aviation and maritime radio stack — a single Rust binary that decodes ACARS, VDL2, HFDL, satcom, Iridium, AIS, ADS-B and more, and shares supported feeds with Airframes."
     >
+      <p>Start with the <Link href="/docs/quickstart">Quickstart</Link>, choose a <Link href="/docs/examples">common task</Link> or
+        <Link href="/docs/migrate"> convert an existing decoder command</Link>.</p>
+
+      <h2 id="release">What changed in the 0.43 releases</h2>
+      <ul>
+        <li><a href="https://github.com/airframesio/xng/releases/tag/v0.43.2">0.43.2</a> keeps the original RS41 GPS or UTC time for SondeHub and skips invalid times.
+          It improves DFM-17 recognition, drains shared radios on shutdown and waits for a full Aero sync word after a pause.</li>
+        <li><a href="https://github.com/airframesio/xng/releases/tag/v0.43.1">0.43.1</a> lets multiple Aero P-channels or multiple STD-C carriers share a receiver.
+          Aero pauses unused rates after lock. Iridium broadcast and expiry times use the corrected time base.</li>
+        <li><a href="https://github.com/airframesio/xng/releases/tag/v0.43.0">0.43.0</a> adds a separate Iridium metadata feed, improves ACARS and VDL2 recovery,
+          and shares channel processing. It adds Airspy gain controls, optional native HackRF support, better loss counters and nonzero exits for failed station sessions.</li>
+      </ul>
+      <p>Run <code>xng --version</code> to check your install. See <Link href="/docs/install">packages</Link> and
+        <Link href="/docs/troubleshooting"> feed diagnostics</Link>.</p>
+
       <h2>What xng is</h2>
       <p>
         Historically, monitoring the airwaves meant stitching together a dozen single-purpose
@@ -21,10 +36,9 @@ export default function DocsIntro() {
         process, consuming its own SDR dongle, and emitting its own incompatible output format.
       </p>
       <p>
-        xng collapses that whole zoo into <strong>one application</strong>. A single capture can
-        feed many channels at once; every mode produces the same normalized message; and every
-        output — console, JSON, Airframes, Prometheus, live maps — works identically across all of
-        them. Not every mode feeds Airframes yet; the <Link href="/docs/modes">modes page</Link> says which do.
+        With xng, one capture can cover several channels. Start with the console or the built-in dashboard.
+        Choose <Link href="/docs/inputs-outputs">an output</Link> that matches your other software and check
+        the <Link href="/docs/modes#airframes-feeding">feeding table</Link> before enabling an upload.
         It is dual-licensed MIT or Apache-2.0, where most of the tools it replaces are GPL.
       </p>
 
@@ -48,7 +62,7 @@ export default function DocsIntro() {
       />
       <p>
         Because the message model is shared, adding a mode does not mean learning a new tool — the
-        runtime, outputs, stats, TUI, and feeding all keep working unchanged (Meshtastic and MeshCore are not fed to Airframes).
+        runtime, outputs, stats, TUI, and feeding all keep working unchanged.
       </p>
 
       <h2>Where to go next</h2>

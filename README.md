@@ -23,7 +23,9 @@ pages/
   index.js              landing page (hero, modes, features, quickstart, install)
   hardware.js           SDR compatibility (radios, tuning chart, pick-by-signal grid)
   docs/                 multi-page docs (sidebar + search + per-page TOC)
-    index.js            introduction
+    index.js            introduction and release changes
+    examples.js         task-based examples shared with the homepage
+    migrate.js          browser-only command converter and compatibility guide
     install.js  quickstart.js  configuration.js
     modes.js  inputs-outputs.js  cli.js  architecture.js
     recipes.js  troubleshooting.js
@@ -44,6 +46,15 @@ npm install
 npm run dev          # http://localhost:3000
 npm run build        # static export to ./out
 ```
+
+## Check a release update
+
+Run `node --test tests/convert.test.mjs` and `npm run build`. Compare the latest
+published CLI and asset names with `lib/modes.js`, then run `xng airframes ingests`
+to check the gateway list. Keep benchmark versions tied to their recordings.
+The converter accepts a restricted subset of decoder commands. Test new flags
+with local fixtures and no public feeds. Pasted text must stay in component state
+and must never be evaluated, stored in URLs or sent to analytics.
 
 ## Deploy
 

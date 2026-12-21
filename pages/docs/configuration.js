@@ -24,7 +24,6 @@ export default function Configuration() {
         code={`station-id = "XX-KSEA-1"
 
 [outputs]
-feed-airframes = true
 jsonl = "/var/log/xng/messages.jsonl"
 metrics = "0.0.0.0:9090"          # Prometheus
 http = "0.0.0.0:8080"             # live web dashboard + tar1090 data API
@@ -33,7 +32,11 @@ http = "0.0.0.0:8080"             # live web dashboard + tar1090 data API
 # beast = "0.0.0.0:30005"
 # nmea-tcp = "0.0.0.0:10110"
 
-# Two ACARS channels on one RTL-SDR
+[outputs.airframes]
+enabled = true
+auto-suffix = true
+
+# Four ACARS channels on one RTL-SDR
 [[session]]
 sdr = "driver=rtlsdr,serial=00000001"
 gain = 48
@@ -141,7 +144,7 @@ drones = true              # off by default`}
 
       <h2>One connection to Airframes (QUIC)</h2>
       <p>
-        New in 0.29.0: <code>transport = "quic"</code> in <code>[outputs.airframes]</code> (or{' '}
+        The default since 0.35.2, <code>transport = "quic"</code> in <code>[outputs.airframes]</code> (or{' '}
         <code>--airframes-transport quic</code>) sends every feed as its own stream on one QUIC
         connection to the Airframes feed gateway, <code>feed.airframes.io:5580</code>. It falls
         back to TLS over TCP on the same port when UDP is blocked. The gateway sees each feed's
@@ -151,8 +154,7 @@ drones = true              # off by default`}
         When xng connects, the gateway lists the modes it takes. xng then sends every listed
         mode, including modes with no per-port ingest such as STD-C, so new modes start flowing
         as Airframes adds them, with no xng update. Until the gateway accepts a feed, and
-        whenever the connection is down, modes that have a per-port ingest send there as before,
-        so turning it on loses nothing for them. Modes that only the gateway takes, such as
+        whenever the connection is down, modes with a direct port fall back to it. Modes that only the gateway takes, such as
         STD-C, are not queued: their messages are dropped until the gateway takes them again
         (xng counts them in its log). <code>xng airframes ingests</code> shows the list.
       </p>
@@ -173,6 +175,14 @@ transport = "quic"         # or "quic-only" / "tls" to pin one transport`}
         <code>/api/airframes</code> on the dashboard port.
       </p>
 
+      <h2>Share a receiver</h2>
+      <p>Sessions using the same SDR string must fit in one capture and agree on gain. ACARS and VDL2 can
+        share channel processing on a wide receiver. Multiple Aero P-channels or multiple STD-C carriers can also
+        share a front end. Watch the radio loss counters when adding channels. A failed session now returns a nonzero
+        station exit status. Inspect the first radio error before restarting the service.</p>
+      <p>Keeping a local router? Use <Link href="/docs/migrate#vdl2">explicit targets</Link> and
+        check which service forwards to Airframes. For existing station history, preserve the
+        <a href="https://docs.airframes.io/docs/xng/feeding/#station-uuids"> station UUID</a>.</p>
       <h2>dumphfdl-compatible HFDL output</h2>
       <p>
         New in 0.38.0, for HFDL Observer, acars_router and acarshub. The options match the{' '}

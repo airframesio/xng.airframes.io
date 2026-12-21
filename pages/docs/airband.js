@@ -188,12 +188,14 @@ xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15 --channels 12
     --transcribe-model skycontrol-atc-110m --receiver-pos 37.62,-122.38 --atc-feed
 
 # Whisper through whisper.cpp (xng built with --features whisper)
-xng listen ... --transcribe-model base.en
+xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15M --channels 120.5M,121.8M \\
+    --transcribe-model base.en
 
-# Or a Whisper server elsewhere (OpenAI-compatible, faster-whisper, whisper.cpp server)
-XNG_WHISPER_API_KEY=... xng listen ... --whisper-url http://gpu-box:8000 --transcribe-engine faster-whisper`}
+# Or a Whisper server already running on this computer
+xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15M --channels 120.5M,121.8M \\
+    --whisper-url http://127.0.0.1:8000 --transcribe-engine faster-whisper`}
       />
-      <p>Which engine to use:</p>
+      <p>Run one command at a time. The first uploads live audio to ATC. The last sends audio to your server. If it needs a key, set <code>XNG_WHISPER_API_KEY</code> in your environment.</p>
       <ul>
         <li>
           <strong>sherpa-onnx</strong> (<code>--features sherpa</code>) runs NVIDIA Parakeet,
