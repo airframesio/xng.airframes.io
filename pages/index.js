@@ -326,6 +326,18 @@ export default function Home() {
               <Link className="btn btn--primary" href="/docs/quickstart" onClick={track('quickstart_click', 'workflow')}>
                 Open the quickstart <span className="btn__arrow" aria-hidden="true">&rarr;</span>
               </Link>
+              <p className="section__lede">
+                Setting up a dedicated receiver? Use{' '}
+                <a
+                  href="https://flasher.airwavesos.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={track('flasher_click', 'workflow', 'outbound_link')}
+                >
+                  <u>Airwaves Flasher</u>
+                </a>{' '}
+                to prepare an Airwaves OS card, then set up xng in the receiver’s web dashboard.
+              </p>
             </div>
 
             <ol className="workflow__steps">
