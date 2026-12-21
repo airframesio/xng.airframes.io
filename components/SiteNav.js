@@ -11,11 +11,12 @@ const LINKS = [
   { href: '#modes', label: 'Modes', section: 'modes' },
   { href: '#features', label: 'Features', section: 'features' },
   { href: '#workflow', label: 'Quickstart', section: 'workflow' },
+  { href: '#example', label: 'Examples', section: 'example' },
   { href: '/hardware', label: 'Hardware' },
   { href: '/docs', label: 'Docs' },
 ];
 
-const SPY_IDS = ['modes', 'features', 'workflow', 'download'];
+const SPY_IDS = ['modes', 'features', 'workflow', 'example', 'download'];
 
 function ThemeIcon() {
   return (

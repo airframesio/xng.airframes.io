@@ -26,6 +26,8 @@ export default function SiteFooter() {
           <h4 className="mono">Docs</h4>
           <Link href="/docs/install" onClick={track('install')}>Install</Link>
           <Link href="/docs/quickstart" onClick={track('quickstart')}>Quickstart</Link>
+          <Link href="/docs/examples">Common tasks</Link>
+          <Link href="/docs/migrate">Switch decoders</Link>
           <Link href="/docs/modes" onClick={track('modes')}>Modes</Link>
           <Link href="/hardware" onClick={track('hardware')}>Hardware</Link>
           <Link href="/docs/cli" onClick={track('cli')}>CLI reference</Link>

@@ -54,7 +54,7 @@ export default function Modes() {
         </div>
       </div>
 
-      <h2>Airframes feeding</h2>
+      <h2 id="airframes-feeding">Airframes feeding</h2>
       <p>
         <code>--feed-airframes</code> sends every mode that has an Airframes ingest. The Feed column below
         says where each mode stands:
@@ -62,13 +62,14 @@ export default function Modes() {
       <ul>
         <li>
           <strong>Yes</strong>: ACARS, VDL2, HFDL, Aero (L and C), STD-C, Iridium, AIS and radiosondes.
+          The gateway also lists ADS-L, APRS, ATCS, DME, DSC, EOT, FLEX, MeshCore, Meshtastic, NAVTEX,
+          POCSAG, SARSAT and VDES. Acceptance and public display are separate. Check <code>xng airframes ingests</code> for live availability.
         </li>
         <li>
           <strong>ATC network</strong>: airband voice, through <Link href="/docs/atc-feeding">xng atc</Link>.
         </li>
         <li>
-          <strong>Not yet</strong>: decoded locally, no Airframes ingest so far. That includes the rail
-          modes (ATCS, ITC, EOT), paging, APRS and the mesh networks.
+          <strong>Not yet</strong>: decoded locally, no Airframes ingest so far. This includes ITC, FANET, FT8, FT4 and WSPR.
         </li>
         <li>
           <strong>Opt-in</strong>: drone detections (<code>rid-wifi</code>, <code>rid-bt</code>,{' '}
@@ -159,7 +160,7 @@ export default function Modes() {
       <CodeBlock
         lang="bash"
         code={`xng tui --sdr driver=rtlsdr --mode vdl2        # uses the VDL2 plan
-xng listen --sdr driver=rtlsdr --mode ais \\     # both AIS channels, one capture
+xng listen --sdr driver=rtlsdr --mode ais \\
     -r 2400000 -c 162.000M --channels 161.975,162.025`}
       />
       <p>

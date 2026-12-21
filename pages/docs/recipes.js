@@ -34,12 +34,12 @@ export default function Recipes() {
 
       <h2>In place of dumphfdl, for HFDL Observer</h2>
       <p>
-        Since v0.38.0 xng can send HFDL in dumphfdl’s own format, so{' '}
+        Use <Link href="/docs/hfdl-observer">Observer’s UDP listener</Link> to send dumphfdl-format JSON to{' '}
         <a href="https://codeberg.org/hfdl-observer/hfdlobserver">HFDL Observer</a>, acars_router and
-        acarshub take it unchanged. Fed IQ on standard input the way HFDL Observer feeds dumphfdl:
+        acarshub. This example needs live CS16 IQ on standard input.
       </p>
-      <CodeBlock lang="bash" code={`xng decode - --format cs16 --sample-rate 24000 --center-freq 11.3855 --mode hfdl \\
-    --channels 11.384,11.387 --station-id XX-ABCD-HFDL \\
+      <CodeBlock lang="bash" code={`xng decode - --format cs16 --sample-rate 24000 --center-freq 11385.5k --mode hfdl \\
+    --channels 11384k,11387k --station-id XX-ABCD-HFDL \\
     --hfdl-output decoded:json:udp:address=127.0.0.1,port=5542`} />
       <p>
         <code>--hfdl-output</code> takes the same value as dumphfdl’s <code>--output</code>, including{' '}
@@ -47,7 +47,7 @@ export default function Recipes() {
         are under HFDL flags in the <Link href="/docs/cli">CLI reference</Link>.
       </p>
 
-      <h2>Full-band Iridium on an Airspy R2</h2>
+      <h2>Wideband Iridium on an Airspy R2</h2>
       <p>The wideband burst hunter wants threads — give it cores.</p>
       <CodeBlock lang="bash" code={`xng listen --sdr driver=airspy --mode iridium -r 10000000 -c 1622.000M \\
     --channels 1622.000 --decode-threads 8`} />
@@ -185,13 +185,13 @@ xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15 \\
       <p>Open <code>http://localhost:8080/airband</code> to listen. More in <Link href="/docs/airband">Airband voice &amp; ATC</Link>.</p>
 
       <h2>Replay a recording — no hardware</h2>
-      <CodeBlock lang="bash" code={`xng iq-info capture.cf32 -r 2000000 -c 131500000
+      <CodeBlock lang="bash" code={`xng iq-info capture.cf32 -r 2400000 -c 131500000
 xng decode capture.cf32 -r 2400000 -c 131.500M --channels 131.550,131.425 --json`} />
 
       <h2>Wrap an existing decoder onto the xng bus</h2>
-      <p>Keep your current decoder, but gain the shared application layer, every xng output, and Airframes feeding.</p>
-      <CodeBlock lang="bash" code={`dumpvdl2 --output decoded:json:file:path=- 136975000 \\
-    | xng extern --format dumpvdl2 --mqtt mqtt://broker:1883`} />
+      <p>Use the existing decoder as the only radio reader. Normalize its JSON into a local file. See <Link href="/docs/migrate">Switch decoders</Link> for output limits.</p>
+      <CodeBlock lang="bash" code={`dumpvdl2 --rtlsdr 0 --output decoded:json:file:path=- 136975000 \\
+    | xng extern --format dumpvdl2 --jsonl received.jsonl`} />
 
       <h2>A whole station, one process</h2>
       <p>

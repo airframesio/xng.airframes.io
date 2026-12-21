@@ -8,7 +8,7 @@ export default function Cli() {
     <DocsLayout
       slug="cli"
       title="CLI reference"
-      lede="One binary, a dozen subcommands. listen and tui are where you live day to day; scan and survey do the legwork of finding signals; station runs a whole site."
+      lede="Run xng --help for the full command list. listen and tui are where you live day to day; scan and survey do the legwork of finding signals; station runs a whole site."
     >
       <h2>Subcommands</h2>
       <div className="table-wrap">
@@ -28,7 +28,7 @@ export default function Cli() {
             <tr><td><code>airframes ingests</code></td><td>Ask the Airframes feed gateway which modes it takes, and show how each of your modes would be fed (gateway or per-port).</td></tr>
             <tr><td><code>devices</code></td><td>List available SDR devices (native Airspy + SoapySDR).</td></tr>
             <tr><td><code>iq-info</code></td><td>Inspect a recorded IQ file: duration, power, spectral peaks.</td></tr>
-            <tr><td><code>extern</code></td><td>Wrap an external decoder (dumphfdl / dumpvdl2 / acarsdec) onto the xng bus.</td></tr>
+            <tr><td><code>extern</code></td><td>Read dumphfdl, dumpvdl2 or acarsdec JSON lines, or Open Drone ID hex lines with <code>--format odid</code>. See <Link href="/docs/migrate#keep">examples</Link>.</td></tr>
             <tr><td><code>selftest</code></td><td>Built-in end-to-end pipeline sanity check.</td></tr>
           </tbody>
         </table>

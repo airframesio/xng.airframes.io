@@ -279,9 +279,8 @@ export default function Hardware() {
               Airspy ranges are the ones xng&rsquo;s native backends enforce.
             </p>
             <p className="hw-foot" id="affiliate" data-reveal>
-              Amazon links on this page are affiliate links: Airframes earns a small commission
-              on qualifying purchases at no cost to you, and it helps pay for the servers. They
-              are the same products the{' '}
+              As an Amazon Associate, Airframes earns from qualifying purchases. These affiliate links
+              point to the same products the{' '}
               <a href="https://docs.airframes.io/docs/hardware" target="_blank" rel="noopener noreferrer">Airframes hardware guide</a>{' '}
               recommends. Airspy and SDRplay radios are not sold on Amazon by their makers, so
               buy those from{' '}

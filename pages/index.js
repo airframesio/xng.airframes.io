@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter';
 import DecoderConsole from '../components/DecoderConsole';
 import Ticker from '../components/Ticker';
 import CodeBlock from '../components/CodeBlock';
+import TaskPicker from '../components/TaskPicker';
 import { event } from '../lib/gtag';
 import { useReveal } from '../lib/useFx';
 import { MODE_COUNT, XNG_VERSION, RELEASE_VERSION, RELEASE_PENDING, countBy } from '../lib/modes';
@@ -25,16 +26,16 @@ const STATS = [
 const MODES = [
   { tag: 'ACARS', status: 'live', band: '118–137 MHz · VHF', title: 'VHF ACARS', desc: 'ARINC 618 with the deepest application layer around: ADS-C, every CPDLC element as text, D-ATIS and clearances, OOOI, positions, weather, loadsheets, gates, maintenance reports. Matches acarsdec on a clean capture and doubles it in noise.' },
   { tag: 'VDL2', status: 'live', band: '136.6–137 MHz · D8PSK', title: 'VDL Mode 2', desc: 'ACARS over AVLC and the full ATN stack: protected CPDLC, CM logons and ADS-C v2. Out-decodes dumpvdl2 frame for frame.' },
-  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. More frames than dumphfdl at half its CPU, and a drop-in for it: dumphfdl’s own output for HFDL Observer and acarshub.' },
+  { tag: 'HFDL', status: 'live', band: '2.8–22 MHz · HF', title: 'HFDL', desc: 'ARINC 635 squitters, logons, performance and frequency data, and positions merged with ADS-B on the map. Send dumphfdl-compatible JSON to HFDL Observer or ACARS Hub. Keep Observer’s decoder if it manages retuning.' },
   { tag: 'AERO', status: 'live', band: '1545–1547 MHz · L-band', title: 'Inmarsat Aero', desc: 'P-channels at 600/1200 bps and 10.5 kbps: ACARS, ADS-C, CPDLC, log-ons and system tables. Ahead of JAERO on its own recordings. C-band bursts too (aero-c).' },
   { tag: 'STD-C', status: 'live', band: '1537–1542 MHz · L-band', title: 'Inmarsat STD-C / EGC', desc: 'SafetyNET and FleetNET maritime safety text, with the broadcast area decoded to coordinates.' },
-  { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. Runs live on the whole band, with more frames than iridium-observatory and gr-iridium on shared recordings.' },
+  { tag: 'IRIDIUM', status: 'live', band: '1616–1626.5 MHz · DQPSK', title: 'Iridium', desc: 'Ring alerts with live satellite positions, ACARS over SBD, pager, GSM signalling. Full-band reception needs a wideband radio. Check both ACARS and channel metadata when feeding Airframes.' },
   { tag: 'AIS', status: 'live', band: '161.975 / 162.025 MHz', title: 'AIS', desc: 'Types 1–27 with application messages and SART/MOB/EPIRB distress tagging. Every message AIS-catcher finds on the benchmark, in less CPU, with no false decodes.' },
   { tag: 'ADS-B', status: 'live', band: '1090 MHz · Mode S', title: 'Mode S / ADS-B', desc: 'CPR positions, Comm-B registers, ACAS RA, Beast and SBS out. 185 frames to readsb’s 171 on the dump1090 test capture.' },
   { tag: 'UAT', status: 'beta', band: '978 MHz', title: 'UAT 978', desc: 'ADS-B downlink and FIS-B weather text, NEXRAD and airspace shapes, merged with 1090 traffic on one map. About 4 dB more sensitive than dump978-fa on a generated test signal.' },
   { tag: 'DRONES', status: 'live', band: '2.4 / 5.8 GHz · Wi-Fi · Bluetooth', title: 'Drone Remote ID and DJI DroneID', desc: 'Open Drone ID over Wi-Fi beacons, Wi-Fi NAN and Bluetooth 4 and 5, plus DJI’s own DroneID: drone and pilot on the map. From an SDR, a Wi-Fi adapter or a Bluetooth sniffer. Feeding them to Airframes is off unless you turn it on.' },
   { tag: 'FPV', status: 'live', band: '5.8 GHz · 1.2 GHz · PAL / NTSC', title: 'FPV video and drone links', desc: 'Finds analog FPV transmitters and shows their picture live in the browser. Names encrypted control and video links by family, and drones by make and model from their RF alone. One drone-link pass also names drones that fly over ordinary Wi-Fi and Bluetooth.' },
-  { tag: 'SONDE', status: 'live', band: '400–406 MHz · 1680 MHz', title: 'Radiosondes', desc: 'Every type auto_rx decodes, RS41 and RS92 to MTS01, with a band scan that finds every sonde. Holds weaker signals than auto_rx on all nine types measured.' },
+  { tag: 'SONDE', status: 'live', band: '400–406 MHz · 1680 MHz', title: 'Radiosondes', desc: 'Scan for nearby weather balloons, including RS41 and RS92. Check time, position and altitude before enabling uploads.' },
   { tag: 'AIRBAND', status: 'live', band: '118–137 MHz · AM/NFM', title: 'Airband voice', desc: 'Many voice channels per radio, scanner, recordings, listening in the browser, transcripts and the Airframes ATC network. Found 23 of 23 calls where RTLSDR-Airband found 11.' },
   { tag: 'NAVAIDS', status: 'live', band: '108–118 · 329–335 · 962–1213 MHz', title: 'DME, VOR and ILS', desc: 'Receive-only monitoring, checked on real stations. On generated signals it holds a VOR radial 13 dB below other open decoders and finds DME pairs gr-dme misses.' },
   { tag: 'DISTRESS', status: 'live', band: '406 MHz · VHF ch. 70 · 518 kHz', title: 'SARSAT, DSC and NAVTEX', desc: 'First- and second-generation 406 MHz beacons, DSC distress calls on channel 70 and MF/HF, and NAVTEX safety broadcasts. Proven on real recordings, except MF/HF DSC, which has only been checked on generated signals.' },
@@ -47,7 +48,7 @@ const FEATURES = [
   { n: '01', name: 'One capture, many channels', desc: 'A single RTL-SDR can watch a dozen ACARS channels at once. Modes that share a band share the capture — no more one-dongle-per-decoder.', signal: 'polyphase channelizer' },
   { n: '02', name: 'One message model', desc: 'Every mode emits the same normalized message, so every output — console, JSON, Airframes, Prometheus, maps — works identically for all of them.', signal: 'xng-types' },
   { n: '03', name: 'Shared application layer', desc: 'ADS-C positions and CPDLC render as readable text whether the ACARS arrived over VHF, VDL2, HFDL, Aero, or Iridium SBD.', signal: 'ARINC 622 · CPDLC' },
-  { n: '04', name: 'Feeds Airframes natively', desc: 'Per-decoder feeding with auto-suffixed station IDs, plus acarsdec, dumpvdl2 and dumphfdl-compatible output so your existing pipeline just works. Feeds report receiver health, so connected-but-quiet is told apart from deaf.', signal: '--feed-airframes' },
+  { n: '04', name: 'Feeds Airframes natively', desc: 'Per-decoder feeding with auto-suffixed station IDs, plus acarsdec, dumpvdl2 and dumphfdl-compatible output for existing listeners. Feeds report receiver health, including the time of the last message.', signal: '--feed-airframes' },
   { n: '05', name: 'Live maps, built in', desc: 'Run --http for a dark dashboard of aircraft, vessels and drones merged across modes, live analog drone video, and a drop-in tar1090 / AIS-catcher data API.', signal: '--http :8080' },
   { n: '06', name: 'Find signals for you', desc: 'Not sure what is receivable? xng scan and xng survey sweep the bands and print a ready-to-paste config. The TUI runs zero-config.', signal: 'scan · survey · tui' },
 ];
@@ -69,10 +70,10 @@ const BENCH = [
 ];
 
 const STEPS = [
-  ['Install', 'Grab a prebuilt binary, the .deb, or the Docker image. No Rust toolchain required to run it.', `sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb`],
-  ['See what is out there', 'List your radios, then let the scanner sweep the bands and tell you what is receivable.', 'xng scan --sdr driver=rtlsdr --modes acars,vdl2,ais'],
+  ['Install', 'On a 64-bit Pi, download the arm64 .deb from Releases first.', `sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb`],
+  ['See what is out there', 'Use a free RTL-SDR to find active channels.', 'xng scan --sdr driver=rtlsdr --modes acars,vdl2,ais'],
   ['Watch it live', 'Open the interactive TUI — message list, detail pane, spectrum, and waterfall, zero config.', 'xng tui --sdr driver=rtlsdr --mode acars'],
-  ['Feed Airframes', 'Point a decode session at the network with your station ID and you are contributing.', 'xng listen --feed-airframes --station-id XX-KSEA-1'],
+  ['Feed Airframes', 'Replace MY-ACARS with your station ID. Stop the TUI before reusing its radio.', 'xng listen --sdr driver=rtlsdr --mode acars -r 2400000 -c 131.5M --channels 131.550M --feed-airframes --station-id MY-ACARS'],
 ];
 
 const DOWNLOADS = [
@@ -263,9 +264,8 @@ export default function Home() {
                 Where it <em>wins</em>, and where it doesn’t.
               </h2>
               <p className="section__lede">
-                Same recording, both decoders, counted. xng {XNG_VERSION} is ahead of acarsdec,
-                dumpvdl2, dumphfdl, JAERO, readsb, gr-iridium, AIS-catcher, auto_rx, Dire Wolf, itcmon and
-                RTLSDR-Airband. {countBy('verdict', 'unproven')} of
+                Compare the results on the same recordings, including the test conditions and limits.
+                {' '}{countBy('verdict', 'unproven')} of
                 its {MODE_COUNT} modes, most of the drone and Bluetooth ones among them, have
                 no head-to-head yet, and {countBy('maturity', 'synthetic')} have only seen
                 generated signals.
@@ -319,7 +319,7 @@ export default function Home() {
               <p className="section__ch mono">Quickstart</p>
               <h2 className="section__title">From zero to decoded in <em>minutes</em>.</h2>
               <p className="section__lede">
-                It looks intimidating: {MODE_COUNT} modes, a dozen subcommands. It is not. Plug in an
+                Start with one mode. Plug in an
                 RTL-SDR, let the scanner find traffic, and watch it stream. You can try the
                 whole pipeline on a recorded IQ file with no hardware at all.
               </p>
@@ -343,28 +343,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- one command ---------- */}
-        <section className="section" id="example">
-          <div className="container">
-            <header className="section__head" data-reveal>
-              <p className="section__ch mono">The headline recipe</p>
-              <h2 className="section__title">Two channels. One command. Live on the network.</h2>
-              <p className="section__lede">
-                This is the whole thing: capture two ACARS channels from one RTL-SDR, decode the
-                full application layer, and feed it straight to Airframes.
-              </p>
-            </header>
-            <div data-reveal>
-              <CodeBlock
-                lang="bash"
-                title="decode two ACARS channels → Airframes"
-                code={`xng listen --sdr driver=rtlsdr -r 2400000 -c 131.500M \\
-    --channels 131.550,131.725 \\
-    --feed-airframes --station-id XX-KSEA-1`}
-              />
-            </div>
-          </div>
-        </section>
+        <TaskPicker />
 
         {/* ---------- download ---------- */}
         <section className="download section" id="download">

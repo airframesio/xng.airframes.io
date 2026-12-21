@@ -27,10 +27,9 @@ xng iq-info capture.cf32 -r 2000000 -c 131500000   # is there signal in a record
       <h2>“It runs but never decodes”</h2>
       <Callout type="warn">
         <p>
-          The single most common cause: <strong>the sample rate is not an integer multiple of the
-          mode’s channel rate.</strong> If a session loads cleanly but produces nothing, this is the
-          first thing to check. The easiest fix is to omit <code>--sample-rate</code> /
-          <code>--channels</code> entirely and let the mode’s built-in plan choose them.
+          Check the capture settings. For ACARS on an RTL-SDR, try <code>xng tui --sdr driver=rtlsdr --mode acars</code>.
+          The TUI and station files can choose a channel plan. For most <code>listen</code> and <code>decode</code> commands,
+          supply the rate, center and channels together. Replay files at the rate used when recording.
         </p>
       </Callout>
       <div className="deflist">
@@ -39,6 +38,22 @@ xng iq-info capture.cf32 -r 2000000 -c 131500000   # is there signal in a record
         <div className="deflist__row"><code>Antenna / band</code><p>L-band modes (Aero, STD-C, Iridium) need a patch antenna and an LNA — a VHF whip will hear nothing there. See <Link href="/docs/inputs-outputs">Inputs &amp; outputs</Link>.</p></div>
         <div className="deflist__row"><code>Is anything on the air?</code><p>HF and satellite traffic is intermittent. Use <code>xng survey</code> to soak a band and confirm there is something to hear before blaming the setup.</p></div>
       </div>
+
+      <h2 id="feeding">Messages here, nothing on Airframes</h2>
+      <ol>
+        <li>Check <code>xng --version</code> on the receiver. Confirm a live decode, the station ID and the last message time.
+          In TOML use <code>[outputs.airframes]</code> with <code>enabled = true</code>. The older top-level outputs switch feeds ACARS only.</li>
+        <li>Run <code>xng airframes ingests</code>. Check the gateway’s list for your mode.
+          The gateway uses UDP 5580 with a TCP fallback. Direct ports only exist for some modes.</li>
+        <li>For Iridium, look for both <code>iridium xng</code> and <code>iridium iridium-toolkit</code> in the gateway list.
+          Since 0.43, channel metadata such as satellite positions, beam state and reception quality
+          can flow separately from ACARS. A ring alert is not an ACARS message. TCP 5590 carries ACARS only.
+          Voice, pager content, IP payloads and raw bursts stay local.</li>
+        <li>For SondeHub, a locally visible RS41 can lack a valid sonde timestamp.
+          Since 0.43.2 xng skips those uploads. Check GPS-INFO or POSDATETIME before changing antennas.</li>
+      </ol>
+      <p>For a missing local feed, check <Link href="/docs/migrate">message formats and listener ports</Link>.
+        If a shared receiver drops samples, inspect the dashboard’s radio counters and test one session at a time.</p>
 
       <h2>“A config key is rejected”</h2>
       <p>
@@ -51,7 +66,7 @@ xng iq-info capture.cf32 -r 2000000 -c 131500000   # is there signal in a record
       <p>
         If you are comparing against dumphfdl, dumpvdl2, or AIS-catcher, first switch effort up:
       </p>
-      <CodeBlock lang="bash" code={`xng listen --sdr driver=rtlsdr --mode hfdl --demod-effort max ...`} />
+      <CodeBlock lang="bash" code={`xng listen --sdr driver=airspyhf --mode hfdl -r 768000 -c 10060k --channels 10027k,10060k --demod-effort max`} />
       <p>
         <code>live</code> is tuned to stay real-time on a Raspberry Pi; <code>max</code> trades CPU for
         the last few percent of frames. On the published benchmarks xng is competitive with or ahead

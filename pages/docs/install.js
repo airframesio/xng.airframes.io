@@ -21,7 +21,7 @@ export default function Install() {
 
       <h2>Prebuilt releases</h2>
       <p>
-        Every release publishes signed assets on{' '}
+        Find the release files and checksums on{' '}
         <a href="https://github.com/airframesio/xng/releases/latest" target="_blank" rel="noopener noreferrer">
           GitHub Releases
         </a>
@@ -34,8 +34,7 @@ export default function Install() {
       {RELEASE_PENDING && (
         <Callout type="note">
           v{XNG_VERSION} is being released. Until its packages are published, the downloads are v{RELEASE_VERSION},
-          which does not have the drone and Bluetooth modes or the newer UAT, AIS and ATCS work described on
-          this site. To use those today, build from source.
+          which may lack the changes described for v{XNG_VERSION}.
         </Callout>
       )}
 
@@ -49,7 +48,12 @@ sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb    # armhf: xng-${RELEASE_VE
 xng --version`}
       />
 
-      <h3>Linux / macOS tarball</h3>
+      <h3>Apple Silicon</h3>
+      <CodeBlock code={`brew install soapysdr airspy airspyhf
+tar xzf xng-v${RELEASE_VERSION}-aarch64-apple-darwin.tar.gz
+./xng-v${RELEASE_VERSION}-aarch64-apple-darwin/xng --version`} />
+      <p>Install the SoapySDR module for your radio too. Copy the extracted <code>xng</code> binary to a directory on your PATH before following the examples.</p>
+      <h3>Linux x86-64 tarball</h3>
       <CodeBlock
         lang="bash"
         code={`tar xzf xng-v${RELEASE_VERSION}-x86_64-unknown-linux-gnu.tar.gz
@@ -64,10 +68,7 @@ xng --version`}
       <CodeBlock
         lang="bash"
         code={`# Debian / Ubuntu
-sudo apt install libsoapysdr0.8 soapysdr-module-all libairspy0 libairspyhf1
-
-# macOS
-brew install soapysdr airspy airspyhf`}
+sudo apt install libsoapysdr0.8 soapysdr-module-all libairspy0 libairspyhf1`}
       />
 
       <h3>Windows</h3>
