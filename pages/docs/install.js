@@ -26,15 +26,11 @@ export default function Install() {
         <a href="https://github.com/airframesio/xng/releases/latest" target="_blank" rel="noopener noreferrer">
           GitHub Releases
         </a>
-        : Linux <code>x86_64</code>, <code>arm64</code> and <code>armhf</code> tarballs, a macOS Apple-Silicon
-        tarball, a Windows <code>x86_64</code> zip, Debian/Ubuntu/Pi OS <code>.deb</code> packages, the xng
-        desktop app (macOS <code>.dmg</code>, Windows installer, Linux <code>.deb</code>), and a{' '}
-        <code>SHA256SUMS</code> file.
-      </p>
-      <p>
-        Intel Macs have no prebuilt file yet: <a href="#build-from-source">build from source</a>.
-        Windows 11 on ARM runs the <code>x86_64</code> zip and installer under its built-in x64
-        emulation until a native ARM64 build ships.
+        : Linux <code>x86_64</code>, <code>arm64</code> and <code>armhf</code> tarballs, macOS tarballs for
+        Apple Silicon and Intel, Windows zips for <code>x86_64</code> and ARM64, Debian/Ubuntu/Pi OS{' '}
+        <code>.deb</code> packages, the xng desktop app (macOS <code>.dmg</code> and Windows installer for
+        both architectures, Linux <code>.deb</code>), and a <code>SHA256SUMS</code> file. Every file is also
+        listed on the <Link href="/download">Download page</Link>.
       </p>
 
       {RELEASE_PENDING && (
@@ -54,10 +50,14 @@ sudo apt install ./xng-${RELEASE_VERSION}-arm64.deb    # armhf: xng-${RELEASE_VE
 xng --version`}
       />
 
-      <h3>Apple Silicon</h3>
+      <h3>macOS</h3>
       <CodeBlock code={`brew install soapysdr airspy airspyhf
-tar xzf xng-v${RELEASE_VERSION}-aarch64-apple-darwin.tar.gz
+tar xzf xng-v${RELEASE_VERSION}-aarch64-apple-darwin.tar.gz    # Intel: x86_64-apple-darwin
 ./xng-v${RELEASE_VERSION}-aarch64-apple-darwin/xng --version`} />
+      <p>
+        Homebrew no longer has prebuilt packages for Intel Macs, so there <code>brew install</code> builds
+        SoapySDR and some of its dependencies from source, which takes a while the first time.
+      </p>
       <p>Install the SoapySDR module for your radio too. Copy the extracted <code>xng</code> binary to a directory on your PATH before following the examples.</p>
       <h3>Linux x86-64 tarball</h3>
       <CodeBlock
@@ -85,6 +85,12 @@ sudo apt install libsoapysdr0.8 soapysdr-module-all libairspy0 libairspyhf1`}
         </a>
         , which provides SoapySDR and its RTL-SDR, Airspy, HackRF and SDRplay modules; an RTL-SDR also needs
         the WinUSB driver (Zadig). Without PothosSDR, <code>xng.exe</code> still decodes IQ recordings.
+      </p>
+      <p>
+        On Windows 11 on ARM, use the native <code>aarch64-pc-windows-msvc</code> zip. It decodes recordings with
+        nothing installed. PothosSDR is x64 only, so radios need an ARM64 SoapySDR: <code>SoapySDR.dll</code> on
+        PATH and its radio modules in its <code>modules0.8</code> folder or a folder named by{' '}
+        <code>SOAPY_SDR_PLUGIN_PATH</code>.
       </p>
 
       <h3>Desktop app</h3>

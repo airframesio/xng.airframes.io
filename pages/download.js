@@ -30,16 +30,19 @@ function ArchRow({ os, a, onFile }) {
           )}
         </p>
       ) : (
-        <ul className="dl-files">
-          {a.files.map((f) => (
-            <li key={f.name}>
-              <a className="dl-file" href={assetUrl(f.name)} data-kind={f.kind} onClick={onFile(f.name)}>
-                <span className="dl-file__label">{f.label}</span>
-                <span className="dl-file__name mono">{f.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <>
+          {a.note && <p className="dl-arch__note">{a.note}</p>}
+          <ul className="dl-files">
+            {a.files.map((f) => (
+              <li key={f.name}>
+                <a className="dl-file" href={assetUrl(f.name)} data-kind={f.kind} onClick={onFile(f.name)}>
+                  <span className="dl-file__label">{f.label}</span>
+                  <span className="dl-file__name mono">{f.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );
