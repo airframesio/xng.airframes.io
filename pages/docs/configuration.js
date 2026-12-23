@@ -30,6 +30,7 @@ http = "0.0.0.0:8080"             # live web dashboard + tar1090 data API
 # mqtt = "mqtt://user:pass@broker:1883"
 # sbs = "0.0.0.0:30003"
 # beast = "0.0.0.0:30005"
+# beast-in = "pi.local:30005"     # show another receiver's aircraft on the dashboard
 # nmea-tcp = "0.0.0.0:10110"
 
 [outputs.airframes]
@@ -106,6 +107,11 @@ receiver-pos = "47.62,-122.35"`}
           <p>MQTT broker URL; SBS/BaseStation TCP; Beast binary TCP; and NMEA AIVDM TCP server, respectively.</p>
           <span className="deflist__meta">url / host:port</span>
         </div>
+        <div className="deflist__row">
+          <code>beast-in</code>
+          <p>Show another receiver’s Beast feed (readsb, dump1090) on the dashboard. Display only: those aircraft never reach an output or a feed. Needs <code>http</code>. New in 0.44.0.</p>
+          <span className="deflist__meta">host:port</span>
+        </div>
       </div>
 
       <h2>Per-mode Airframes feeding</h2>
@@ -123,6 +129,12 @@ auto-suffix = true         # → XX-KSEA-ACARS / -VDL2 / -HFDL / -AIS
 [outputs.airframes.hfdl]
 enabled = false            # decode HFDL locally, but do not feed it`}
       />
+      <p>
+        Since 0.44.0 a station file with a mistake in these targets fails to load, where it used to send
+        nothing without saying so. <code>[outputs.airframes.sonde]</code> targets are checked like the other
+        modes, and a <code>gateway://</code> target that the configured transport cannot reach is refused at
+        startup. Disabled blocks are not checked.
+      </p>
 
       <h2>Drone detections</h2>
       <p>

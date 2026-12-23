@@ -16,8 +16,12 @@ export default function DocsIntro() {
       <p>Start with the <Link href="/docs/quickstart">Quickstart</Link>, choose a <Link href="/docs/examples">common task</Link> or
         <Link href="/docs/migrate"> convert an existing decoder command</Link>.</p>
 
-      <h2 id="release">What changed in the 0.43 releases</h2>
+      <h2 id="release">What changed in 0.44 and 0.43</h2>
       <ul>
+        <li><a href="https://github.com/airframesio/xng/releases/tag/v0.44.0">0.44.0</a> lets airband voice share a radio’s processing with ACARS, VDL2, Aero and STD-C,
+          and keeps sharing at high sample rates. Airspy R2 and Mini take <code>ppm=</code>, the Docker images open an Airspy HF+ natively, and{' '}
+          <code>--beast-in</code> shows another receiver’s aircraft on the dashboard. <code>extern</code>, <code>wifi</code> and <code>ble-sniff</code> start
+          every output they accept and shut down cleanly.</li>
         <li><a href="https://github.com/airframesio/xng/releases/tag/v0.43.2">0.43.2</a> keeps the original RS41 GPS or UTC time for SondeHub and skips invalid times.
           It improves DFM-17 recognition, drains shared radios on shutdown and waits for a full Aero sync word after a pause.</li>
         <li><a href="https://github.com/airframesio/xng/releases/tag/v0.43.1">0.43.1</a> lets multiple Aero P-channels or multiple STD-C carriers share a receiver.

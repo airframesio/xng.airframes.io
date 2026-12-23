@@ -35,7 +35,7 @@ xng listen --sdr driver=rtlsdr --mode airband -r 2400000 -c 121.15 \\
 
       <h2>What you get</h2>
       <div className="deflist">
-        <div className="deflist__row"><code>Many channels, one SDR</code><p>Every channel in the capture is demodulated at once through xng&apos;s channelizer, with adjacent-channel rejection good enough for 8.33 kHz spacing.</p></div>
+        <div className="deflist__row"><code>Many channels, one SDR</code><p>Every channel in the capture is demodulated at once through xng&apos;s channelizer, with adjacent-channel rejection good enough for 8.33 kHz spacing. Since 0.44.0, on a radio shared with ACARS, VDL2, Aero or STD-C the voice channels come from the same transform as the data channels: one Airspy R2 at 10 MS/s decoded 164 airband, 122 ACARS and 40 VDL2 channels at once at 27% CPU on a 6-core i5-8500T.</p></div>
         <div className="deflist__row"><code>AM and NFM</code><p><code>--modulation am</code> (airband) or <code>nfm</code> (marine, land mobile). AM is carrier-normalised so weak and strong stations play at the same loudness.</p></div>
         <div className="deflist__row"><code>Squelch</code><p><code>auto[:snr_db]</code> tracks each channel&apos;s noise floor (default 9 dB above it), <code>manual:&lt;dBFS&gt;</code> uses a fixed level, <code>off</code> streams continuously. Hang time, open delay, and a short pre-roll so the first syllable is kept.</p></div>
         <div className="deflist__row"><code>Clean-up</code><p>AFC for drifting carriers (<code>--afc</code>), CTCSS tone gating (<code>--ctcss</code>), a notch for a heterodyne (<code>--notch</code>), audio gain.</p></div>
