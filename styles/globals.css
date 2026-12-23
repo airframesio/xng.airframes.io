@@ -3348,6 +3348,12 @@ html[data-theme='light'] .vs-card__cols > div:last-child h4 {
   font-size: 0.76rem;
 }
 
+.webui-note {
+  margin: -0.4rem 0 1.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .dash__grid {
   display: grid;
   gap: 1rem;

@@ -73,6 +73,13 @@ http = "0.0.0.0:8080"          # live web dashboard (map + messages)`}
       {tour.map((s) => (
         <Shot key={s.id} shot={s} />
       ))}
+      {tour.length > 0 && (
+        <p className="webui-note">
+          These shots are xng 0.44.0 replaying recorded signals on one station, which is why every
+          radio reads <code>file</code>. The map under them is a simplified stand-in; your
+          dashboard draws OpenFreeMap&apos;s dark map with cities and roads.
+        </p>
+      )}
       <div className="deflist">
         <div className="deflist__row"><code>Map</code><p>Aircraft, ships, drones and their pilots, balloons, beacons, FANET gliders and Iridium satellites, each with an icon for its type. Aircraft heard on several modes (ADS-B, UAT, HFDL, ACARS, VDL2) are one icon, merged by ICAO address. Click one to select it and draw its trail.</p></div>
         <div className="deflist__row"><code>Layers</code><p>The control in the top right lists only the layers that matter for what is running: Flights, Ships, Drones, a remote Beast feed, the Iridium satellite and beam layers, and <em>Show All Trails</em>.</p></div>
