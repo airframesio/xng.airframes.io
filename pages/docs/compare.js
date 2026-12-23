@@ -183,7 +183,8 @@ export default function Compare() {
             .join(', ')}
           . Drone detections are a separate case: they are off by default and go to Airframes only when
           you turn them on with <code>--airframes-drones</code>, once the feed gateway lists those modes. ADS-B
-          and UAT are never fed to Airframes by design (send them to ADS-B networks), and the
+          and UAT are never fed to Airframes by design (send them to ADS-B networks; compare them on{' '}
+          <a href="https://adsb.world/" target="_blank" rel="noopener">ADSB.world</a>), and the
           Bluetooth, analog video, time, VOR and ILS modes are local measurements.
         </li>
       </ul>

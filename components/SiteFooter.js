@@ -47,6 +47,7 @@ export default function SiteFooter() {
           <a href="https://airframes.io" target="_blank" rel="noopener noreferrer" onClick={track('airframes', 'outbound_link')}>airframes.io</a>
           <a href="https://www.airwavesos.com" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os', 'outbound_link')}>Airwaves OS</a>
           <a href="https://flasher.airwavesos.com" target="_blank" rel="noopener noreferrer" onClick={track('flasher', 'outbound_link')}>Airwaves Flasher</a>
+          <a href="https://adsb.world/" target="_blank" rel="noopener" onClick={track('adsb_world', 'outbound_link')}>ADSB.world</a>
           <a href="https://github.com/airframesio" target="_blank" rel="noopener noreferrer" onClick={track('github_org', 'outbound_link')}>GitHub org</a>
         </nav>
       </div>
