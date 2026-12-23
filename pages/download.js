@@ -127,7 +127,7 @@ export default function Download() {
 
 # A station whose file sets http = "0.0.0.0:8080" under [outputs]
 docker run -d --name xng --device /dev/bus/usb -p 8080:8080 \\
-  -v $PWD/station.toml:/etc/xng/station.toml:ro \\
+  -v "$PWD/station.toml:/etc/xng/station.toml:ro" \\
   ${DOCKER.image}:latest station /etc/xng/station.toml`}
               />
             </article>
