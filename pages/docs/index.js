@@ -16,8 +16,12 @@ export default function DocsIntro() {
       <p>Start with the <Link href="/docs/quickstart">Quickstart</Link>, choose a <Link href="/docs/examples">common task</Link> or
         <Link href="/docs/migrate"> convert an existing decoder command</Link>.</p>
 
-      <h2 id="release">What changed in 0.44 and 0.43</h2>
+      <h2 id="release">What changed in 0.45, 0.44 and 0.43</h2>
       <ul>
+        <li><a href="https://github.com/airframesio/xng/releases/tag/v0.45.0">0.45.0</a> adds prebuilt downloads for Intel Macs and native Windows on ARM,
+          so every desktop OS has one on x86 and ARM (see <Link href="/download">Download</Link>). The RX-888 mkII opens natively in every build, and source
+          builds can open RTL-SDR, SDRplay, LimeSDR, bladeRF, ADALM-Pluto, USRP and Fobos radios without SoapySDR; none of these backends had been tried on a
+          radio when it shipped. <code>--nmea-udp</code> sends AIS to several targets at once.</li>
         <li><a href="https://github.com/airframesio/xng/releases/tag/v0.44.0">0.44.0</a> lets airband voice share a radio’s processing with ACARS, VDL2, Aero and STD-C,
           and keeps sharing at high sample rates. Airspy R2 and Mini take <code>ppm=</code>, the Docker images open an Airspy HF+ natively, and{' '}
           <code>--beast-in</code> shows another receiver’s aircraft on the dashboard. <code>extern</code>, <code>wifi</code> and <code>ble-sniff</code> start
