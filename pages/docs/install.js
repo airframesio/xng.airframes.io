@@ -52,8 +52,9 @@ xng --version`}
 
       <h3>macOS</h3>
       <CodeBlock code={`brew install soapysdr airspy airspyhf
-tar xzf xng-v${RELEASE_VERSION}-aarch64-apple-darwin.tar.gz    # Intel: x86_64-apple-darwin
-./xng-v${RELEASE_VERSION}-aarch64-apple-darwin/xng --version`} />
+T=aarch64-apple-darwin    # Intel Macs: T=x86_64-apple-darwin
+tar xzf xng-v${RELEASE_VERSION}-$T.tar.gz
+./xng-v${RELEASE_VERSION}-$T/xng --version`} />
       <p>
         Homebrew no longer has prebuilt packages for Intel Macs, so there <code>brew install</code> builds
         SoapySDR and some of its dependencies from source, which takes a while the first time.
