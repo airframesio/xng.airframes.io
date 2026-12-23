@@ -10,9 +10,8 @@ import TaskPicker from '../components/TaskPicker';
 import { event } from '../lib/gtag';
 import { useReveal } from '../lib/useFx';
 import { MODE_COUNT, XNG_VERSION, RELEASE_VERSION, RELEASE_PENDING, countBy } from '../lib/modes';
-
-const GITHUB = 'https://github.com/airframesio/xng';
-const RELEASES = `${GITHUB}/releases/latest`;
+import { GITHUB, RELEASES_URL, PLATFORMS, DOCKER } from '../lib/downloads';
+import { WEBUI_SHOTS } from '../lib/webui';
 
 const STATS = [
   [String(MODE_COUNT), 'Decoder modes from one binary'],
@@ -74,12 +73,24 @@ const STEPS = [
   ['Feed Airframes', 'Replace MY-ACARS with your station ID. Stop the TUI before reusing its radio.', 'xng listen --sdr driver=rtlsdr --mode acars -r 2400000 -c 131.5M --channels 131.550M --feed-airframes --station-id MY-ACARS'],
 ];
 
+// One card per platform; the arch line names every architecture xng runs
+// on, and the summary says which of them have prebuilt files.
 const DOWNLOADS = [
-  { platform: 'Linux', kind: '.deb · tarball · x86_64 / arm64', detail: 'apt-installable package pulls SoapySDR + Airspy runtime deps automatically. Runs on Pi-class hardware.', href: RELEASES },
-  { platform: 'macOS', kind: 'Apple Silicon tarball', detail: 'Native build for arm64. Intel Macs build from source with one cargo command.', href: RELEASES },
-  { platform: 'Windows', kind: 'x86_64 zip', detail: 'Unzip and run. Add PothosSDR for radios; IQ recordings work without it.', href: RELEASES },
-  { platform: 'Desktop app', kind: 'macOS · Windows · Linux', detail: 'Pick a radio or recording, pick a signal, watch the map, messages and spectrum. Same decoders as the CLI.', href: RELEASES },
-  { platform: 'Docker', kind: 'ghcr.io/airframesio/xng', detail: 'Multi-arch amd64 / arm64 / armv7 image, published on every release tag.', href: 'https://github.com/airframesio/xng/pkgs/container/xng' },
+  ...PLATFORMS.map((p) => ({
+    platform: p.os,
+    kind: p.arches.map((a) => a.arch).join(' · '),
+    detail: p.summary,
+    href: `/download#${p.os.toLowerCase()}`,
+  })),
+  { platform: 'Desktop app', kind: 'macOS · Windows · Linux', detail: 'Pick a radio or recording, pick a signal, watch the map, messages and spectrum. Same decoders as the CLI.', href: '/download#desktop' },
+  { platform: 'Docker', kind: DOCKER.image, detail: `Multi-arch ${DOCKER.arches.replace(/ · /g, ' / ')} image, published on every release tag.`, href: '/download#docker' },
+];
+
+const DASHBOARD = [
+  ['Every mode on one map', 'Aircraft from ADS-B, UAT, HFDL, ACARS and VDL2 merged by ICAO address, plus ships, drones and their pilots, balloons, beacons and satellites.'],
+  ['A live message log', 'Every decoded message as it arrives. Filter by mode or text, and open any message to see the full decode.'],
+  ['Radio health at a glance', 'Each radio, its mode, frequency and channels, with a dot that turns amber or red when it goes quiet.'],
+  ['Pages for voice and balloons', 'Listen to airband channels in the browser, and follow radiosondes with flight history and landing predictions.'],
 ];
 
 const LINKS = [
@@ -120,6 +131,9 @@ export default function Home() {
               <div className="hero__cta">
                 <Link className="btn btn--primary" href="/docs/quickstart" onClick={track('quickstart_click', 'hero')}>
                   Get started <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+                </Link>
+                <Link className="btn btn--ghost" href="/download" onClick={track('download_click', 'hero')}>
+                  Download
                 </Link>
                 <a className="btn btn--ghost" href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={track('source_click', 'hero', 'outbound_link')}>
                   View source
@@ -291,6 +305,49 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------- web dashboard ---------- */}
+        <section className="section dash" id="dashboard">
+          <div className="container">
+            <header className="section__head" data-reveal>
+              <p className="section__ch mono">Web dashboard</p>
+              <h2 className="section__title">
+                A live map in your <em>browser</em>.
+              </h2>
+              <p className="section__lede">
+                Every xng install has a web dashboard built in. Add <code>--http 0.0.0.0:8080</code> to
+                any command (or <code>http =</code> to a station file) and open the page on any
+                computer or phone on your network. Nothing else to install.
+              </p>
+            </header>
+            {WEBUI_SHOTS[0] && (
+              <figure className="dash__shot" data-reveal>
+                <img src={WEBUI_SHOTS[0].src} alt={WEBUI_SHOTS[0].alt} width={WEBUI_SHOTS[0].width} height={WEBUI_SHOTS[0].height} loading="lazy" />
+                <figcaption className="mono">{WEBUI_SHOTS[0].caption}</figcaption>
+              </figure>
+            )}
+            <div className="dash__grid">
+              {DASHBOARD.map(([name, desc], i) => (
+                <article className="dash__item" key={name} data-reveal style={{ '--d': `${i * 70}ms` }}>
+                  <h3>{name}</h3>
+                  <p>{desc}</p>
+                </article>
+              ))}
+            </div>
+            <div className="dash__foot" data-reveal>
+              <CodeBlock
+                lang="bash"
+                title="turn it on"
+                code={`xng listen --sdr driver=rtlsdr --mode adsb -r 2400000 -c 1090M --channels 1090 \\
+    --http 0.0.0.0:8080
+# then open http://<this computer>:8080 in a browser`}
+              />
+              <Link className="btn btn--primary" href="/docs/web-ui" onClick={track('webui_docs', 'dashboard')}>
+                Tour the dashboard <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* ---------- quickstart / workflow ---------- */}
         <section className="workflow section" id="workflow">
           <div className="container workflow__grid">
@@ -345,29 +402,37 @@ export default function Home() {
                 Get xng for your <em>station</em>.
               </h2>
               <p className="section__lede">
-                Prebuilt binaries and a Docker image are published on every release, so most
+                xng runs on Linux, macOS and Windows, on x86 and ARM. Every release on GitHub
+                has prebuilt binaries, packages, the desktop app and a Docker image, so most
                 people never touch a compiler. Want to build it anyway? One cargo command.
               </p>
             </header>
 
             <div className="download__grid">
               {DOWNLOADS.map((item, i) => (
-                <a
+                <Link
                   key={item.platform}
                   className="download-card"
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   data-reveal
                   style={{ '--d': `${i * 80}ms` }}
-                  onClick={track('download_platform', item.platform.toLowerCase(), 'outbound_link')}
+                  onClick={track('download_platform', item.platform.toLowerCase())}
                 >
                   <span className="download-card__platform">{item.platform}</span>
                   <span className="download-card__kind mono">{item.kind}</span>
                   <span className="download-card__detail">{item.detail}</span>
-                  <span className="download-card__action mono">Latest release →</span>
-                </a>
+                  <span className="download-card__action mono">Downloads →</span>
+                </Link>
               ))}
+            </div>
+
+            <div className="hero__cta" data-reveal>
+              <Link className="btn btn--primary" href="/download" onClick={track('download_page', 'download')}>
+                All downloads <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+              </Link>
+              <a className="btn btn--ghost" href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={track('releases_click', 'download', 'outbound_link')}>
+                GitHub Releases
+              </a>
             </div>
 
             <div style={{ marginTop: '1.4rem' }} data-reveal>
