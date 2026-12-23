@@ -25,12 +25,12 @@ export default function Examples() {
         </section>
       ))}
       <h2 id="recording">Decode a real HFDL recording without a radio</h2>
-      <p>Download the <a href="https://raw.githubusercontent.com/airframesio/xng/v0.43.2/crates/xng-mode-hfdl/tests/data/hfdl_21931khz_8s.i16">eight-second IQ sample</a> from
-        the 0.43.2 test suite. Run this in the download folder. The recording is 24,000 samples per second, signed 16-bit IQ.</p>
+      <p>Download the <a href="https://raw.githubusercontent.com/airframesio/xng/v0.44.0/crates/xng-mode-hfdl/tests/data/hfdl_21931khz_8s.i16">eight-second IQ sample</a> from
+        the 0.44.0 test suite. Run this in the download folder. The recording is 24,000 samples per second, signed 16-bit IQ.</p>
       <CodeBlock code="xng decode hfdl_21931khz_8s.i16 --format cs16 --mode hfdl -r 24000 -c 21931k --channels 21931k --hfdl-output -" />
       <p>Look for one JSON object containing <code>Riverhead</code> and <code>frame_index</code> 2397.
         The dash prints the packet locally. Keep replay data off live feeds.
-        See the <a href="https://github.com/airframesio/xng/blob/v0.43.2/crates/xng-mode-hfdl/tests/data/README.md">SigIDWiki recording credits and CC BY-SA terms</a>.</p>
+        See the <a href="https://github.com/airframesio/xng/blob/v0.44.0/crates/xng-mode-hfdl/tests/data/README.md">SigIDWiki recording credits and CC BY-SA terms</a>.</p>
       <h2 id="scan">Find active channels nearby</h2>
       <CodeBlock code="xng scan --sdr driver=rtlsdr --modes acars,vdl2,ais --dwell 120 --out scan.json" />
       <p>Watch for frequencies with decoded traffic. Use the suggested tuning for one mode at a time.
