@@ -19,10 +19,6 @@ import {
 
 const GITHUB = 'https://github.com/airframesio/xng';
 const SITE_URL = 'https://xng.airframes.io';
-const SOCIAL_IMAGE = `${SITE_URL}/xng-social.png`;
-const TITLE = 'Hardware — which SDRs work with xng';
-const DESCRIPTION =
-  'SDR compatibility for xng: RTL-SDR, Airspy R2, Mini and HF+, SDRplay, HackRF and any SoapySDR radio. What has been tested live, what each radio tunes, and which one to pick for each signal.';
 
 // Amazon links are affiliate links: say so to browsers and search engines.
 function BuyLinks({ items, label, onBuy }) {
@@ -155,21 +151,7 @@ export default function Hardware() {
   return (
     <>
       <Head>
-        <title>{`${TITLE} · xng`}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={`${SITE_URL}/hardware`} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:url" content={`${SITE_URL}/hardware`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={SOCIAL_IMAGE} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <meta name="twitter:image" content={SOCIAL_IMAGE} />
-      </Head>
+        </Head>
 
       <SiteNav />
 

@@ -69,3 +69,7 @@ vercel deploy --prod     # production
 ## License
 
 Site content © Airframes. xng itself is dual-licensed MIT OR Apache-2.0.
+
+## Search and social discovery
+
+`data/discovery.json` is the editorial route registry. `npm run build` generates per-route, content-addressed 1200×630 OG images, sitemap, robots and an optional `llms.txt` resource directory before the static Next.js export. The build verifies every exported public route, canonical, social metadata, JSON-LD, and actual image dimensions. Add new public routes to the registry and provide distinct, accurate descriptions. Keep private or error pages out of the index. No runtime image rendering, live telemetry or external API calls are required for metadata. The generator is shared with the Airframes site family.

@@ -1,0 +1,162 @@
+{
+  "name": "xng",
+  "origin": "https://xng.airframes.io",
+  "trailingSlash": true,
+  "accent": "#59dec1",
+  "icon": "favicon-32.png",
+  "productType": "SoftwareApplication",
+  "operatingSystem": "Linux, macOS, Docker",
+  "source": "https://github.com/airframesio/xng",
+  "pages": {
+    "/": {
+      "title": "xng — open-source multi-mode SDR decoder | Airframes",
+      "headline": "One native SDR decoder",
+      "description": "xng is a Rust-based SDR decoder for ACARS, VDL2, HFDL, satellite, ADS-B, AIS, airband voice and other supported radio modes, with maps, TUI and Airframes feeding.",
+      "deck": "Aviation and maritime SDR",
+      "kind": "Product"
+    },
+    "/hardware": {
+      "title": "SDR hardware compatibility for xng | Airframes",
+      "headline": "Supported SDR hardware",
+      "description": "Which RTL-SDR, Airspy, SDRplay, HackRF and SoapySDR radios work with xng, with tested hardware and signal-specific guidance.",
+      "deck": "Radio and antenna selection",
+      "kind": "Hardware"
+    },
+    "/docs": {
+      "title": "xng documentation — setup, configuration and radio decoding",
+      "headline": "xng documentation",
+      "description": "Install, configure and use xng for multi-mode SDR decoding, normalized messages, live maps and Airframes feeding.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation"
+    },
+    "/docs/install": {
+      "title": "Install xng | xng documentation",
+      "headline": "Install xng",
+      "description": "Download packaged xng binaries or Docker images, check radio runtime dependencies and build from source when needed.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/quickstart": {
+      "title": "xng quickstart | xng documentation",
+      "headline": "xng quickstart",
+      "description": "Start receiving with an SDR, scan for signals, use the interactive terminal UI and try recorded samples.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/modes": {
+      "title": "xng decoder modes | xng documentation",
+      "headline": "xng decoder modes",
+      "description": "Check supported aviation, maritime, space and other decoder modes, their validation status and Airframes feed support.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/cli": {
+      "title": "xng CLI reference | xng documentation",
+      "headline": "xng CLI reference",
+      "description": "Find xng commands and flags for listening, TUI, scanning, station configurations and outputs.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/configuration": {
+      "title": "Configure xng stations | xng documentation",
+      "headline": "Configure xng stations",
+      "description": "Use a TOML station file to configure SDR devices, decoder modes and output destinations.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/inputs-outputs": {
+      "title": "xng inputs and outputs | xng documentation",
+      "headline": "xng inputs and outputs",
+      "description": "Configure receiver and recorded-file inputs, JSON and legacy outputs, native Airframes feeding, maps and metrics.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/architecture": {
+      "title": "xng decoder architecture | xng documentation",
+      "headline": "xng decoder architecture",
+      "description": "Understand the Rust workspace, shared radio capture, channelization and normalized messages across decoder modes.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/recipes": {
+      "title": "xng receiver recipes | xng documentation",
+      "headline": "xng receiver recipes",
+      "description": "Use mode-specific example configurations for aviation, maritime and other supported signals; adapt radio and station settings to your receiver.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/troubleshooting": {
+      "title": "Troubleshoot xng | xng documentation",
+      "headline": "Troubleshoot xng",
+      "description": "Diagnose SDR detection, frequencies, sample rates, gain, antenna and decoder problems.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/airband": {
+      "title": "Airband voice and ATC with xng | xng documentation",
+      "headline": "Airband voice and ATC with xng",
+      "description": "Receive, record and stream supported AM and NFM radio channels, including airband voice and Airframes ATC feeds.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs",
+      "visual": "img/airband-dashboard.png"
+    },
+    "/docs/atc-feeding": {
+      "title": "Feed ATC audio with xng | xng documentation",
+      "headline": "Feed ATC audio with xng",
+      "description": "Configure xng to contribute supported local airband channels to the Airframes ATC network.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/atc-quickstart": {
+      "title": "ATC feeder quickstart | xng documentation",
+      "headline": "ATC feeder quickstart",
+      "description": "Configure receiver position and SDRs for xng airband channel selection and Airframes ATC feeding.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/compare": {
+      "title": "Compare xng with other decoders | xng documentation",
+      "headline": "Compare xng with other decoders",
+      "description": "Review xng mode-by-mode comparisons with existing open-source decoders, including measured results and limitations.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/examples": {
+      "title": "Common xng tasks | xng documentation",
+      "headline": "Common xng tasks",
+      "description": "Use isolated practical examples to test radios, receive signals and configure a feed.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/hfdl-observer": {
+      "title": "xng with HFDL Observer | xng documentation",
+      "headline": "xng with HFDL Observer",
+      "description": "Connect xng dumphfdl-compatible JSON output to HFDL Observer while keeping tuning ownership explicit.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/migrate": {
+      "title": "Switch existing decoders to xng | xng documentation",
+      "headline": "Switch existing decoders to xng",
+      "description": "Preserve receiver and station identity while testing a single channel and compatible output before moving a live feed.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    }
+  }
+}

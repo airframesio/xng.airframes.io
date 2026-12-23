@@ -13,8 +13,6 @@ import { MODE_COUNT, XNG_VERSION, RELEASE_VERSION, RELEASE_PENDING, countBy } fr
 
 const GITHUB = 'https://github.com/airframesio/xng';
 const RELEASES = `${GITHUB}/releases/latest`;
-const SITE_URL = 'https://xng.airframes.io';
-const SOCIAL_IMAGE = `${SITE_URL}/xng-social.png`;
 
 const STATS = [
   [String(MODE_COUNT), 'Decoder modes from one binary'],
@@ -97,27 +95,8 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>xng — One native SDR decoder for the whole aviation & maritime radio stack</title>
-        <meta
-          name="description"
-          content="xng is a next-generation, open-source SDR decoder from Airframes. One native binary decodes ACARS, VDL2, HFDL, satcom, Iridium, AIS, ADS-B and more — with live maps, native Airframes feeding, and a friendly TUI."
-        />
         <link rel="icon" href="/favicon.svg" />
-        <meta property="og:title" content="xng — one decoder for the whole radio stack" />
-        <meta
-          property="og:description"
-          content="Open-source, next-generation SDR decoder. ACARS, VDL2, HFDL, satcom, Iridium, AIS, ADS-B and more from a single Rust binary — with live maps and native Airframes feeding."
-        />
-        <meta property="og:url" content={SITE_URL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={SOCIAL_IMAGE} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="xng — one decoder for the whole radio stack" />
-        <meta name="twitter:description" content="Open-source next-generation SDR decoder for ACARS, VDL2, HFDL, satcom, AIS, ADS-B and more." />
-        <meta name="twitter:image" content={SOCIAL_IMAGE} />
-      </Head>
+        </Head>
 
       <SiteNav />
 
