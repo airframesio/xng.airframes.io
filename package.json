@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node scripts/discovery.mjs",
+    "predev": "node scripts/discovery.mjs",
+    "postbuild": "node scripts/discovery.mjs --verify",
+    "discovery:verify": "node scripts/discovery.mjs --verify"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -16,6 +20,7 @@
     "postcss": "8.5.15"
   },
   "devDependencies": {
-    "serve": "^14.2.8"
+    "serve": "^14.2.8",
+    "@resvg/resvg-js": "2.6.2"
   }
 }

@@ -152,8 +152,6 @@ export default function DocsLayout({ slug = '', title, lede, children }) {
   return (
     <>
       <Head>
-        <title>{`${title} — xng docs`}</title>
-        <meta name="description" content={lede} />
         <link rel="icon" href="/favicon.svg" />
       </Head>
 

@@ -30,3 +30,10 @@ yarn-error.log*
 
 # gstack
 .gstack
+
+# Generated static discovery assets
+/lib/discovery-generated.json
+/public/og/
+/public/robots.txt
+/public/sitemap.xml
+/public/llms.txt
