@@ -23,7 +23,7 @@
       "kind": "Hardware"
     },
     "/docs": {
-      "title": "xng documentation | xng documentation",
+      "title": "xng documentation — setup, configuration and radio decoding",
       "headline": "xng documentation",
       "description": "Install, configure and use xng for multi-mode SDR decoding, normalized messages, live maps and Airframes feeding.",
       "deck": "xng technical documentation",
