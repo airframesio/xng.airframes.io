@@ -172,6 +172,8 @@ xng listen --sdr driver=rtlsdr --mode ils -r 240000 -c 334.350M --channels 334.4
           feeder at <a href="https://airplanes.live" target="_blank" rel="noopener noreferrer">Airplanes.Live</a>{' '}
           or <a href="https://plane.watch" target="_blank" rel="noopener noreferrer">Plane.Watch</a> to
           contribute your coverage while xng keeps feeding ACARS, VDL2, and the rest to Airframes.
+          To compare every ADS-B network and see how to feed each one, visit{' '}
+          <a href="https://adsb.world/" target="_blank" rel="noopener">ADSB.world</a>.
         </p>
       </Callout>
 
