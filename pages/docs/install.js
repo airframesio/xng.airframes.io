@@ -21,7 +21,8 @@ export default function Install() {
 
       <h2>Prebuilt releases</h2>
       <p>
-        Find the release files and checksums on{' '}
+        The <Link href="/download">Download page</Link> links every file of the latest release by
+        operating system and architecture. They all come from{' '}
         <a href="https://github.com/airframesio/xng/releases/latest" target="_blank" rel="noopener noreferrer">
           GitHub Releases
         </a>
@@ -29,6 +30,11 @@ export default function Install() {
         tarball, a Windows <code>x86_64</code> zip, Debian/Ubuntu/Pi OS <code>.deb</code> packages, the xng
         desktop app (macOS <code>.dmg</code>, Windows installer, Linux <code>.deb</code>), and a{' '}
         <code>SHA256SUMS</code> file.
+      </p>
+      <p>
+        Intel Macs have no prebuilt file yet: <a href="#build-from-source">build from source</a>.
+        Windows 11 on ARM runs the <code>x86_64</code> zip and installer under its built-in x64
+        emulation until a native ARM64 build ships.
       </p>
 
       {RELEASE_PENDING && (
@@ -149,15 +155,16 @@ cargo build --release --features airspy,airspyhf`}
       <Callout type="warn">
         <p>
           There is no <code>cargo install</code> from crates.io, and no Homebrew/AUR package yet.
-          Intel Macs build from source (the free Intel CI runners were retired). The supported
-          install paths are: release tarball, <code>.deb</code>, Docker image, or <code>cargo build</code>.
+          The supported install paths are: release tarball or zip, <code>.deb</code>, the desktop app,
+          the Docker image, or <code>cargo build</code>.
         </p>
       </Callout>
 
       <h2>Next step</h2>
       <p>
         With <code>xng --version</code> working, head to the{' '}
-        <Link href="/docs/quickstart">Quickstart</Link> to find some signals and watch them decode.
+        <Link href="/docs/quickstart">Quickstart</Link> to find some signals and watch them decode,
+        then add <code>--http</code> to open the <Link href="/docs/web-ui">web dashboard</Link>.
       </p>
     </DocsLayout>
   );

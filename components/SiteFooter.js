@@ -26,6 +26,7 @@ export default function SiteFooter() {
           <h4 className="mono">Docs</h4>
           <Link href="/docs/install" onClick={track('install')}>Install</Link>
           <Link href="/docs/quickstart" onClick={track('quickstart')}>Quickstart</Link>
+          <Link href="/docs/web-ui" onClick={track('web_ui')}>Web dashboard</Link>
           <Link href="/docs/examples">Common tasks</Link>
           <Link href="/docs/migrate">Switch decoders</Link>
           <Link href="/docs/modes" onClick={track('modes')}>Modes</Link>
@@ -36,6 +37,7 @@ export default function SiteFooter() {
 
         <nav className="footer__col" aria-label="Project">
           <h4 className="mono">Project</h4>
+          <Link href="/download" onClick={track('download')}>Download</Link>
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={track('source', 'outbound_link')}>Source</a>
           <a href={`${GITHUB}/releases/latest`} target="_blank" rel="noopener noreferrer" onClick={track('releases', 'outbound_link')}>Releases</a>
           <a href={`${GITHUB}/issues`} target="_blank" rel="noopener noreferrer" onClick={track('issues', 'outbound_link')}>Issues</a>

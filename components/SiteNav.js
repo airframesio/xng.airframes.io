@@ -10,13 +10,14 @@ const GITHUB = 'https://github.com/airframesio/xng';
 const LINKS = [
   { href: '#modes', label: 'Modes', section: 'modes' },
   { href: '#features', label: 'Features', section: 'features' },
+  { href: '#dashboard', label: 'Web UI', section: 'dashboard' },
   { href: '#workflow', label: 'Quickstart', section: 'workflow' },
   { href: '#example', label: 'Examples', section: 'example' },
   { href: '/hardware', label: 'Hardware' },
   { href: '/docs', label: 'Docs' },
 ];
 
-const SPY_IDS = ['modes', 'features', 'workflow', 'example', 'download'];
+const SPY_IDS = ['modes', 'features', 'dashboard', 'workflow', 'example', 'download'];
 
 function ThemeIcon() {
   return (
@@ -155,8 +156,8 @@ export default function SiteNav() {
           <button type="button" className="nav__theme" onClick={onTheme} aria-label="Toggle light or dark theme" title="Toggle theme">
             <ThemeIcon />
           </button>
-          <Link className="btn btn--small btn--primary" href={onHome ? '#download' : '/docs/install'} onClick={() => nav('get_xng')}>
-            Get xng
+          <Link className="btn btn--small btn--primary" href="/download" onClick={() => nav('download')}>
+            Download
           </Link>
         </div>
 
@@ -172,8 +173,10 @@ export default function SiteNav() {
           {LINKS.map((item, i) =>
             renderLink(item, () => 'menu__link', { '--d': `${i * 60}ms` })
           )}
-          <a href={GITHUB} className="menu__link" style={{ '--d': `${LINKS.length * 60}ms` }} target="_blank" rel="noopener noreferrer" onClick={() => nav('github')}>
-            <span className="mono">0{LINKS.length + 1}</span>
+          <Link href="/download" className="menu__link" style={{ '--d': `${LINKS.length * 60}ms` }} onClick={() => nav('download')}>
+            Download
+          </Link>
+          <a href={GITHUB} className="menu__link" style={{ '--d': `${(LINKS.length + 1) * 60}ms` }} target="_blank" rel="noopener noreferrer" onClick={() => nav('github')}>
             GitHub
           </a>
           <div className="menu__foot mono">

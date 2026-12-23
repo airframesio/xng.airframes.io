@@ -5,7 +5,7 @@
   "accent": "#59dec1",
   "icon": "favicon-32.png",
   "productType": "SoftwareApplication",
-  "operatingSystem": "Linux, macOS, Docker",
+  "operatingSystem": "Linux, macOS, Windows, Docker",
   "source": "https://github.com/airframesio/xng",
   "pages": {
     "/": {
@@ -21,6 +21,13 @@
       "description": "Which RTL-SDR, Airspy, SDRplay, HackRF and SoapySDR radios work with xng, with tested hardware and signal-specific guidance.",
       "deck": "Radio and antenna selection",
       "kind": "Hardware"
+    },
+    "/download": {
+      "title": "Download xng for Linux, macOS and Windows | Airframes",
+      "headline": "Download xng",
+      "description": "Download xng for Linux, macOS and Windows on x86 and ARM: .deb packages, tarballs, zips, the desktop app and the Docker image, with checksums.",
+      "deck": "Linux, macOS, Windows and Docker",
+      "kind": "Download"
     },
     "/docs": {
       "title": "xng documentation — setup, configuration and radio decoding",
@@ -41,6 +48,14 @@
       "title": "xng quickstart | xng documentation",
       "headline": "xng quickstart",
       "description": "Start receiving with an SDR, scan for signals, use the interactive terminal UI and try recorded samples.",
+      "deck": "xng technical documentation",
+      "kind": "Documentation",
+      "parent": "/docs"
+    },
+    "/docs/web-ui": {
+      "title": "xng web dashboard | xng documentation",
+      "headline": "xng web dashboard",
+      "description": "Turn on xng's built-in web dashboard: a live map of every decoded mode, the message log, radio status, airband and radiosonde pages, and its data API.",
       "deck": "xng technical documentation",
       "kind": "Documentation",
       "parent": "/docs"
